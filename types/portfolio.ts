@@ -1,4 +1,4 @@
-export type ProjectCategory = "Application" | "Web" | "Data Science";
+export type ProjectCategory = "Application" | "Web" | "Data Science" | "Game";
 export type ProjectOrigin = "University" | "Personal" | "Professional";
 
 export interface Project {

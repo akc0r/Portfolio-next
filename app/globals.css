@@ -6,9 +6,9 @@
 /* ════════════════════════════════════════════════════════════════
    🎨  PALETTE CONFIG  —  SINGLE SOURCE OF TRUTH
    ────────────────────────────────────────────────────────────────
-   Re-theme the ENTIRE site (CSS + the WebGL 3D scenes) by editing the
-   few values below. Everything else derives from them, so you never
-   touch colors anywhere else.
+   Re-theme the ENTIRE desktop by editing the few values below.
+   Everything else derives from them, so you never touch colors
+   anywhere else.
 
    • Hues are degrees on the color wheel (0–360):
        0 red · 30 orange · 90 lime · 150 green · 200 cyan
@@ -16,33 +16,38 @@
    • Chroma is saturation: 0 = grey, ~0.15 soft, ~0.25 vivid.
    • Because these are OKLCH hues, rotating them keeps the light/dark
      balance intact — try { primary 150, accent 200, tertiary 90 }
-     for an emerald theme, or { 25, 60, 350 } for a sunset theme.
+     for an emerald theme, or { 290, 250, 330 } for a violet one.
 
-   The 3D scenes read --h-primary / --h-accent / --h-tertiary at
-   runtime (see lib/palette.ts), so they follow these too.
+   The OS chrome (windows, taskbar, wallpaper) lives in the --os-*
+   tokens further down; they read these hues too.
    ════════════════════════════════════════════════════════════════ */
 :root {
-  /* ---- Brand hues — MONOCHROME VIOLET (kept within a tight band so every
-         section shares one tint; variety comes from lightness/chroma, not hue) ---- */
-  --h-primary: 293;   /* violet — signature brand color (CTAs / links)   */
-  --h-accent: 283;    /* cooler violet nuance — soft, lighter secondary  */
-  --h-tertiary: 308;  /* warmer violet nuance — deeper purple highlight  */
-  --h-neutral: 292;   /* subtle violet tint on bg / text / borders       */
+  /* ---- Brand hues — RETRO DESKTOP (warm orange signal + cool blue counter
+         point + sunny yellow highlight, on a sand-tinted neutral) ---- */
+  --h-primary: 42;    /* orange — signature brand color (CTAs / links)   */
+  --h-accent: 255;    /* electric blue — cool secondary                  */
+  --h-tertiary: 90;   /* sunny yellow — playful highlight                */
+  --h-neutral: 75;    /* warm sand tint on bg / text / borders           */
 
   /* ---- Brand chroma (saturation per role) ---- */
-  --c-primary: 0.22;
-  --c-accent: 0.16;
-  --c-tertiary: 0.21;
+  --c-primary: 0.19;
+  --c-accent: 0.19;
+  --c-tertiary: 0.16;
 
   /* ---- Shape ---- */
   --radius: 1.1rem;
+
+  /* ---- OS chrome geometry (read by the window manager too) ---- */
+  --os-menubar-h: 2.75rem;
+  --os-taskbar-h: 3.25rem;
+  --os-radius: 0.625rem;
 }
 
 /* ============================================================
-   AURORA THEME — derived from the palette config above
+   THEMES — derived from the palette config above
    ============================================================ */
 
-/* Dark theme - Deep indigo nebula with violet/cyan aurora accents */
+/* Night mode — dusk sky over a purple hill, warm amber chrome */
 .dark {
   --background: oklch(0.11 0.028 var(--h-neutral));
   --foreground: oklch(0.96 0.012 var(--h-neutral));
@@ -74,9 +79,31 @@
   --glow-tertiary: oklch(0.72 var(--c-tertiary) var(--h-tertiary) / 0.3);
   --star-color: oklch(0.95 0.02 var(--h-neutral));
   --grid-color: oklch(0.65 0.12 var(--h-primary) / 0.05);
+
+  /* ---- Retro OS chrome (night mode) ---- */
+  --os-ink: oklch(0.10 0.02 280);              /* hard borders + drop shadows */
+  --os-sky-1: oklch(0.24 0.07 285);
+  --os-sky-2: oklch(0.16 0.05 290);
+  --os-hill: oklch(0.30 0.09 300);
+  --os-sun: oklch(0.72 0.17 var(--h-primary));
+  --os-cloud: oklch(0.32 0.06 288);            /* night clouds lift off the sky */
+  --os-panel: oklch(0.24 0.018 var(--h-neutral));
+  --os-panel-2: oklch(0.20 0.016 var(--h-neutral));
+  --os-titlebar: oklch(0.33 0.024 var(--h-neutral));
+  --os-titlebar-idle: oklch(0.26 0.014 var(--h-neutral));
+  --os-text: oklch(0.95 0.012 var(--h-neutral));
+  --os-muted: oklch(0.72 0.02 var(--h-neutral));
+  --os-line: oklch(0.42 0.02 var(--h-neutral));
+  --os-accent: oklch(0.72 0.18 var(--h-primary));
+  --os-accent-ink: oklch(0.16 0.03 var(--h-primary));
+  --os-blue: oklch(0.70 0.16 var(--h-accent));
+  --os-yellow: oklch(0.84 0.16 var(--h-tertiary));
+  --os-red: oklch(0.68 0.20 25);
+  --os-green: oklch(0.76 0.16 155);
+  --os-desktop-grid: oklch(0.75 0.06 285 / 0.09);
 }
 
-/* Light theme - Luminous lavender daylight with violet/cyan accents */
+/* Day mode — blue sky over a green hill, cream chrome */
 .light {
   --background: oklch(0.98 0.008 var(--h-neutral));
   --foreground: oklch(0.20 0.035 var(--h-neutral));
@@ -108,6 +135,28 @@
   --glow-tertiary: oklch(0.58 var(--c-tertiary) var(--h-tertiary) / 0.15);
   --star-color: oklch(0.40 0.04 var(--h-neutral));
   --grid-color: oklch(0.45 0.1 var(--h-primary) / 0.06);
+
+  /* ---- Retro OS chrome (day mode) ---- */
+  --os-ink: oklch(0.22 0.03 280);              /* hard borders + drop shadows */
+  --os-sky-1: oklch(0.90 0.06 235);
+  --os-sky-2: oklch(0.95 0.05 90);
+  --os-hill: oklch(0.88 0.09 145);
+  --os-sun: oklch(0.82 0.16 var(--h-primary));
+  --os-cloud: oklch(0.99 0.005 240);
+  --os-panel: oklch(0.97 0.014 var(--h-neutral));
+  --os-panel-2: oklch(0.93 0.02 var(--h-neutral));
+  --os-titlebar: oklch(0.88 0.03 var(--h-neutral));
+  --os-titlebar-idle: oklch(0.93 0.014 var(--h-neutral));
+  --os-text: oklch(0.24 0.03 280);
+  --os-muted: oklch(0.48 0.025 280);
+  --os-line: oklch(0.72 0.025 var(--h-neutral));
+  --os-accent: oklch(0.62 0.20 var(--h-primary));
+  --os-accent-ink: oklch(0.99 0.01 var(--h-primary));
+  --os-blue: oklch(0.55 0.19 var(--h-accent));
+  --os-yellow: oklch(0.84 0.16 var(--h-tertiary));
+  --os-red: oklch(0.60 0.22 25);
+  --os-green: oklch(0.66 0.16 155);
+  --os-desktop-grid: oklch(0.30 0.06 250 / 0.07);
 }
 
 @theme inline {
@@ -142,6 +191,22 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Retro OS palette exposed as Tailwind utilities (bg-os-panel, border-os-ink…) */
+  --color-os-ink: var(--os-ink);
+  --color-os-panel: var(--os-panel);
+  --color-os-panel-2: var(--os-panel-2);
+  --color-os-titlebar: var(--os-titlebar);
+  --color-os-titlebar-idle: var(--os-titlebar-idle);
+  --color-os-text: var(--os-text);
+  --color-os-muted: var(--os-muted);
+  --color-os-line: var(--os-line);
+  --color-os-accent: var(--os-accent);
+  --color-os-accent-ink: var(--os-accent-ink);
+  --color-os-blue: var(--os-blue);
+  --color-os-yellow: var(--os-yellow);
+  --color-os-red: var(--os-red);
+  --color-os-green: var(--os-green);
 }
 
 @layer base {
@@ -151,286 +216,127 @@
   body {
     @apply bg-background text-foreground;
   }
-  html {
-    scroll-behavior: smooth;
-    scroll-snap-type: y proximity;
+  html,
+  body {
+    /* The desktop owns the viewport — scrolling happens inside windows. */
+    height: 100%;
+    overscroll-behavior: none;
   }
   /* Selection */
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: var(--os-accent);
+    color: var(--os-accent-ink);
   }
 }
 
-/* ============================================================
-   GLASSMORPHISM
-   ============================================================ */
-.dark .glass {
-  background: oklch(0.17 0.032 var(--h-neutral) / 0.45);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid oklch(0.55 0.08 var(--h-primary) / 0.16);
+
+/* ════════════════════════════════════════════════════════════════
+   🖥  RETRO DESKTOP OS
+   Chunky ink borders, hard offset shadows, no gradients on chrome.
+   ════════════════════════════════════════════════════════════════ */
+
+/* ---- Hard "sticker" shadow, the signature of the whole UI ---- */
+.os-shadow { box-shadow: 4px 4px 0 0 var(--os-ink); }
+.os-shadow-sm { box-shadow: 2px 2px 0 0 var(--os-ink); }
+.os-shadow-lg { box-shadow: 7px 7px 0 0 var(--os-ink); }
+
+/* ---- Base panel: any bordered surface (windows, cards, popovers) ---- */
+.os-panel {
+  background: var(--os-panel);
+  border: 2px solid var(--os-ink);
+  border-radius: var(--os-radius);
+  color: var(--os-text);
 }
 
-.dark .glass-strong {
-  background: oklch(0.15 0.032 var(--h-neutral) / 0.8);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
-  border: 1px solid oklch(0.6 0.09 var(--h-primary) / 0.22);
+/* ---- Pressable control: lifts on hover, sinks into its shadow on press ---- */
+.os-press {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+.os-press:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 var(--os-ink); }
+.os-press:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--os-ink); }
+.os-press:focus-visible {
+  outline: 2px solid var(--os-accent);
+  outline-offset: 2px;
 }
 
-.light .glass {
-  background: oklch(1 0 0 / 0.66);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border: 1px solid oklch(0.8 0.02 var(--h-neutral) / 0.5);
-  box-shadow: 0 4px 30px oklch(0.5 0.1 var(--h-primary) / 0.06);
-}
-
-.light .glass-strong {
-  background: oklch(1 0 0 / 0.88);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
-  border: 1px solid oklch(0.78 0.02 var(--h-neutral) / 0.6);
-  box-shadow: 0 8px 40px oklch(0.5 0.1 var(--h-primary) / 0.1);
-}
-
-/* ============================================================
-   GLOW
-   ============================================================ */
-.glow {
-  box-shadow: 0 0 30px var(--glow-primary), 0 0 60px var(--glow-accent);
-}
-
-.glow-sm {
-  box-shadow: 0 0 18px var(--glow-primary);
-}
-
-.text-glow {
-  text-shadow: 0 0 24px var(--glow-primary);
-}
-
-/* Aurora gradient text */
-.text-aurora {
-  background: linear-gradient(
-    110deg,
-    var(--primary) 0%,
-    var(--tertiary) 45%,
-    var(--accent) 100%
+/* ---- Title bar texture: fine retro pinstripes behind the window name ---- */
+.os-stripes {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--os-line) 85%, transparent) 0 1px,
+    transparent 1px 3px
   );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
 }
 
-.text-aurora-animated {
-  background: linear-gradient(
-    110deg,
-    var(--primary) 0%,
-    var(--tertiary) 35%,
-    var(--accent) 60%,
-    var(--primary) 100%
-  );
-  background-size: 250% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: aurora-shift 8s linear infinite;
-}
-
-@keyframes aurora-shift {
-  to {
-    background-position: 250% center;
-  }
-}
-
-/* Gradient border (for highlighted cards / buttons) */
-.gradient-border {
-  position: relative;
-  border-radius: var(--radius);
-}
-.gradient-border::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--primary), var(--tertiary), var(--accent));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-/* ============================================================
-   3D UTILITIES
-   ============================================================ */
-.perspective-1000 {
-  perspective: 1000px;
-}
-.perspective-2000 {
-  perspective: 2000px;
-}
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
-/* Text that lights up with a card's accent on hover (reads --card-accent,
-   set by SignatureCard; the trigger is the inner `.group` wrapper). */
-.accent-on-hover {
-  transition: color 0.3s ease;
-}
-.group:hover .accent-on-hover {
-  color: var(--card-accent);
-}
-
-/* Glare overlay used inside tilt cards */
-.tilt-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    oklch(1 0 0 / 0.12),
-    transparent 45%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-
-/* ============================================================
-   AURORA BACKGROUND (page base layer behind WebGL canvas)
-   ============================================================ */
-.gradient-bg {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.dark .gradient-bg::before {
-  content: '';
-  position: fixed;
-  inset: 0;
+/* ---- Wallpaper: pixel sky over a rolling hill, with a grid overlay ---- */
+.os-wallpaper {
   background:
-    radial-gradient(ellipse 90% 70% at 12% 8%, oklch(0.67 0.21 var(--h-primary) / 0.16), transparent 55%),
-    radial-gradient(ellipse 80% 60% at 88% 30%, oklch(0.72 0.23 var(--h-tertiary) / 0.12), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 70% 92%, oklch(0.80 0.13 var(--h-accent) / 0.12), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 30% 70%, oklch(0.55 0.18 var(--h-primary) / 0.1), transparent 55%),
-    var(--background);
-  z-index: -2;
+    radial-gradient(ellipse 150% 62% at 50% 128%, var(--os-hill) 0 99.5%, transparent 100%),
+    linear-gradient(180deg, var(--os-sky-1) 0%, var(--os-sky-2) 100%);
 }
-
-.light .gradient-bg::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 90% 70% at 12% 8%, oklch(0.55 0.23 var(--h-primary) / 0.1), transparent 55%),
-    radial-gradient(ellipse 80% 60% at 88% 30%, oklch(0.58 0.24 var(--h-tertiary) / 0.08), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 70% 92%, oklch(0.60 0.15 var(--h-accent) / 0.09), transparent 55%),
-    var(--background);
-  z-index: -2;
-}
-
-/* Subtle perspective grid floor */
-.gradient-bg::after {
-  content: '';
-  position: fixed;
-  inset: 0;
+.os-wallpaper-grid {
   background-image:
-    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 0%, transparent 75%);
-  z-index: -1;
-  pointer-events: none;
+    linear-gradient(to right, var(--os-desktop-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--os-desktop-grid) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
+}
+.os-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    oklch(0 0 0 / 0.06) 0 1px,
+    transparent 1px 4px
+  );
 }
 
-/* Film grain / noise overlay for a premium finish */
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ---- Crisp pixel rendering for the retro icon set ---- */
+.pixelated {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
 }
 
-/* ============================================================
-   ANIMATIONS
-   ============================================================ */
-@keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px var(--glow-primary), 0 0 40px var(--glow-accent); }
-  50% { box-shadow: 0 0 40px var(--glow-primary), 0 0 80px var(--glow-accent); }
-}
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
-.animate-float-slow {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
-@keyframes progress-fill {
-  0% { width: 0; }
-  100% { width: var(--progress); }
+/* ---- Dotted "selected icon" marquee, like a real desktop selection ---- */
+.os-icon-selected {
+  background: color-mix(in oklch, var(--os-accent) 26%, transparent);
+  outline: 2px dashed var(--os-ink);
+  outline-offset: -2px;
 }
 
 /* ============================================================
-   SCROLLBAR
+   SCROLLBAR — chunky, inked, matches the window chrome
    ============================================================ */
-.dark::-webkit-scrollbar { width: 9px; }
-.dark::-webkit-scrollbar-track { background: oklch(0.12 0.025 var(--h-neutral)); }
-.dark::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--primary), var(--accent));
-  border-radius: 5px;
-  border: 2px solid oklch(0.12 0.025 var(--h-neutral));
+* {
+  scrollbar-color: var(--os-accent) var(--os-panel-2);
+  scrollbar-width: thin;
 }
-.light::-webkit-scrollbar { width: 9px; }
-.light::-webkit-scrollbar-track { background: oklch(0.94 0.008 var(--h-neutral)); }
-.light::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--primary), var(--accent));
-  border-radius: 5px;
-  border: 2px solid oklch(0.94 0.008 var(--h-neutral));
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track {
+  background: var(--os-panel-2);
+  border-left: 2px solid var(--os-ink);
 }
+::-webkit-scrollbar-thumb {
+  background: var(--os-accent);
+  border: 2px solid var(--os-ink);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--os-yellow); }
+::-webkit-scrollbar-corner { background: var(--os-panel-2); }
 
 /* ============================================================
-   SKILL BAR
+   OS ANIMATIONS
    ============================================================ */
-.skill-bar {
-  position: relative;
-  height: 6px;
-  background: var(--muted);
-  border-radius: 3px;
-  overflow: hidden;
+@keyframes os-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
 }
-.skill-bar-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  border-radius: 3px;
-  transition: width 1s ease-out;
+.animate-caret { animation: os-blink 1.05s steps(1) infinite; }
+
+@keyframes os-drift {
+  from { transform: translateX(-8%); }
+  to { transform: translateX(8%); }
 }
+.animate-drift { animation: os-drift 26s ease-in-out infinite alternate; }
 
 /* ============================================================
    REDUCED MOTION — disable non-essential motion
@@ -444,10 +350,8 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  html {
-    scroll-snap-type: none !important;
-  }
-  .text-aurora-animated { animation: none; }
-  .animate-pulse-glow,
-  .animate-float-slow { animation: none; }
+  .animate-drift,
+  .animate-caret { animation: none; }
+  .os-press:hover,
+  .os-press:active { transform: none; }
 }
