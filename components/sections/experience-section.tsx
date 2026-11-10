@@ -1,99 +1,103 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
-import { MapPin, Calendar } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { Calendar, MapPin } from "lucide-react"
+import { Section } from "@/components/layout/section"
+import { Reveal } from "@/components/ui/reveal"
 import { SignatureCard } from "@/components/ui/signature-card"
-import { SectionHeading } from "@/components/layout/section-heading"
-import { SECTION_ACCENT } from "@/components/nav/sections"
-import experienceData from "@/data/experience.json"
-import navigationData from "@/data/navigation.json"
+import { TechTags } from "@/components/ui/tech-tags"
+import { useLanguage } from "@/contexts/language-context"
+import { experiences, ui } from "@/lib/content"
+import { getSection } from "@/lib/sections"
+
+const { accent } = getSection("experience")
 
 export function ExperienceSection() {
   const { t } = useLanguage()
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const accent = SECTION_ACCENT.experience
-
-  const sortedExperiences = [...experienceData.experiences]
-    .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
 
   return (
-    <section id="experience" className="w-full px-6 py-20 relative z-10" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <SectionHeading
-          index={3}
-          eyebrow={t({ fr: "Parcours pro", en: "Career Path" })}
-          accent={accent}
-          title={t(navigationData.navigation.experience)}
-          subtitle={t({
-            fr: "Les missions qui ont forge mon expertise et ma vision du developpement",
-            en: "The missions that forged my expertise and vision of development",
-          })}
+    <Section
+      id="experience"
+      eyebrow={{ fr: "Parcours pro", en: "Career Path" }}
+      subtitle={{
+        fr: "Les missions qui ont forgé mon expertise et ma vision du développement",
+        en: "The missions that forged my expertise and vision of development",
+      }}
+    >
+      <div className="perspective-2000 relative">
+        {/* Timeline line */}
+        <div
+          aria-hidden
+          className="absolute bottom-0 left-6 top-0 w-px bg-gradient-to-b from-tertiary via-primary to-transparent md:left-8"
         />
 
-        <div className="relative perspective-2000">
-          {/* Timeline line */}
-          <div className="absolute left-6 md:left-8 top-0 bottom-0 w-px bg-gradient-to-b from-tertiary via-primary to-transparent" />
+        <ol className="space-y-8">
+          {experiences.map((experience, index) => (
+            <li
+              key={`${experience.company}-${experience.sortDate}`}
+              className="relative pl-16 md:pl-20"
+            >
+              {/* Timeline dot */}
+              <div
+                aria-hidden
+                className="glow-sm absolute left-4 top-7 z-10 size-4 rounded-full bg-tertiary ring-4 ring-background md:left-6"
+              />
 
-          <div className="space-y-8">
-            {sortedExperiences.map((experience, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: index * 0.15, duration: 0.5 }}
-                className="relative pl-16 md:pl-20"
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-4 md:left-6 top-7 w-4 h-4 rounded-full bg-tertiary glow-sm ring-4 ring-background z-10" />
-
+              <Reveal delay={index * 0.15}>
                 <SignatureCard
                   className="rounded-2xl"
                   accent={accent}
                   intensity={4}
                   label={experience.company}
-                  index={sortedExperiences.length - index}
+                  // Oldest role is 01, so the numbers read as a career count.
+                  index={experiences.length - index}
                 >
-                  <div className="group p-6 md:p-8 pt-4">
-                    {/* Header */}
-                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                  <div className="group p-6 pt-4 md:p-8 md:pt-4">
+                    <div className="mb-4 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                       <div>
-                        <h3 className="font-bold text-xl mb-1 accent-on-hover">{t(experience.title)}</h3>
-                        <p className="text-tertiary font-semibold">{experience.company}</p>
+                        <h3 className="accent-on-hover mb-1 text-xl font-bold">
+                          {t(experience.title)}
+                        </h3>
+                        <p className="font-semibold text-tertiary">{experience.company}</p>
                       </div>
-                      <div className="flex flex-col items-start md:items-end gap-1 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4" />
-                          <span className="font-mono">{experience.period}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <MapPin className="w-4 h-4" />
-                          <span>{experience.location}</span>
-                        </div>
+                      <div className="flex flex-col items-start gap-1 text-sm text-muted-foreground md:items-end">
+                        <p className="flex items-center gap-2 font-mono">
+                          <Calendar className="size-4" aria-hidden />
+                          {experience.period}
+                        </p>
+                        <p className="flex items-center gap-2">
+                          <MapPin className="size-4" aria-hidden />
+                          {experience.location}
+                        </p>
                       </div>
                     </div>
 
-                    {/* Bullets */}
                     <ul className="space-y-2">
-                      {experience.bullets.map((bullet, bulletIndex) => (
+                      {experience.bullets.map((bullet) => (
                         <li
-                          key={bulletIndex}
+                          key={bullet.en}
                           className="flex items-start gap-3 text-muted-foreground"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-tertiary mt-2 shrink-0" />
-                          <span>{t(bullet)}</span>
+                          <span
+                            aria-hidden
+                            className="mt-2 size-1.5 shrink-0 rounded-full bg-tertiary"
+                          />
+                          {t(bullet)}
                         </li>
                       ))}
                     </ul>
+
+                    <TechTags
+                      items={experience.stack}
+                      label={t(ui.technologies)}
+                      className="mt-5"
+                    />
                   </div>
                 </SignatureCard>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
-    </section>
+    </Section>
   )
 }

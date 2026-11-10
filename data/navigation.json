@@ -1,15 +1,19 @@
 {
   "navigation": {
+    "home": {
+      "fr": "Accueil",
+      "en": "Home"
+    },
     "about": {
-      "fr": "A propos",
+      "fr": "À propos",
       "en": "About"
     },
     "skills": {
-      "fr": "Competences",
+      "fr": "Compétences",
       "en": "Skills"
     },
     "experience": {
-      "fr": "Experience",
+      "fr": "Expérience",
       "en": "Experience"
     },
     "education": {
@@ -20,9 +24,9 @@
       "fr": "Projets",
       "en": "Projects"
     },
-    "interests": {
-      "fr": "Interets",
-      "en": "Interests"
+    "cv": {
+      "fr": "CV",
+      "en": "CV"
     },
     "contact": {
       "fr": "Contact",
@@ -31,32 +35,32 @@
   },
   "ui": {
     "downloadCv": {
-      "fr": "Telecharger CV",
+      "fr": "Télécharger le CV",
       "en": "Download CV"
     },
     "contactMe": {
       "fr": "Me contacter",
       "en": "Contact me"
     },
-    "viewProject": {
-      "fr": "Voir le projet",
-      "en": "View project"
-    },
     "viewDemo": {
-      "fr": "Voir la demo",
+      "fr": "Voir la démo",
       "en": "View demo"
-    },
-    "present": {
-      "fr": "Present",
-      "en": "Present"
     },
     "getInTouch": {
       "fr": "Restons en contact",
       "en": "Get in touch"
     },
-    "menu": {
-      "fr": "Menu",
-      "en": "Menu"
+    "available": {
+      "fr": "Disponible",
+      "en": "Available"
+    },
+    "backToTop": {
+      "fr": "Haut de page",
+      "en": "Back to top"
+    },
+    "technologies": {
+      "fr": "Technologies utilisées",
+      "en": "Technologies used"
     }
   }
 }

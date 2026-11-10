@@ -1,20 +1,19 @@
-"use client"
-
-import { HeroSection } from "@/components/sections/hero-section"
-import { AboutSection } from "@/components/sections/about-section"
-import { SkillsSection } from "@/components/sections/skills-section"
-import { ExperienceSection } from "@/components/sections/experience-section"
-import { EducationSection } from "@/components/sections/education-section"
-import { ProjectsSection } from "@/components/sections/projects-section"
-import { CVPreviewSection } from "@/components/sections/cv-preview-section"
-import { ContactSection } from "@/components/sections/contact-section"
 import { Footer } from "@/components/footer"
-import { SceneBackground } from "@/components/three/scene-background"
-import { TopBar } from "@/components/nav/top-bar"
+import { Screen } from "@/components/layout/screen"
 import { DotNav } from "@/components/nav/dot-nav"
 import { SideRail } from "@/components/nav/side-rail"
-import { Screen } from "@/components/layout/screen"
+import { TopBar } from "@/components/nav/top-bar"
+import { AboutSection } from "@/components/sections/about-section"
+import { ContactSection } from "@/components/sections/contact-section"
+import { CVPreviewSection } from "@/components/sections/cv-preview-section"
+import { EducationSection } from "@/components/sections/education-section"
+import { ExperienceSection } from "@/components/sections/experience-section"
+import { HeroSection } from "@/components/sections/hero-section"
+import { ProjectsSection } from "@/components/sections/projects-section"
+import { SkillsSection } from "@/components/sections/skills-section"
+import { SceneBackground } from "@/components/three/scene-background"
 
+/** Section order here must match `SECTIONS` in lib/sections.ts (numbering and nav). */
 export default function Portfolio() {
   return (
     <main className="gradient-bg relative">

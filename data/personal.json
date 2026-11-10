@@ -2,16 +2,15 @@
   "personal": {
     "name": "Julien Glin",
     "title": {
-      "fr": "Ingenieur Informatique",
-      "en": "Software Engineer"
+      "fr": "Ingénieur Logiciel & IA",
+      "en": "Software & AI Engineer"
     },
     "tagline": {
-      "fr": "Diplome EPITA | Concevoir des solutions performantes et scalables",
-      "en": "EPITA Graduate | Building performant and scalable solutions"
+      "fr": "Diplômé EPITA — je conçois des backends scalables et j'intègre l'IA dans des produits concrets.",
+      "en": "EPITA graduate — I build scalable backends and bring AI into real products."
     },
     "email": "julien.glin@icloud.com",
     "cvUrl": "/cv.pdf",
-    "avatar": "/avatar.jpg",
     "location": "Lyon, France",
     "contacts": [
       {
@@ -24,13 +23,31 @@
         "href": "https://www.linkedin.com/in/julien-glin",
         "icon": "linkedin"
       }
+    ],
+    "focus": [
+      {
+        "fr": "Backend & APIs",
+        "en": "Backend & APIs"
+      },
+      {
+        "fr": "Systèmes distribués",
+        "en": "Distributed systems"
+      },
+      {
+        "fr": "IA & LLM",
+        "en": "AI & LLMs"
+      },
+      {
+        "fr": "DevOps",
+        "en": "DevOps"
+      }
     ]
   },
   "stats": [
     {
       "value": "5+",
       "label": {
-        "fr": "Annees",
+        "fr": "Années",
         "en": "Years"
       },
       "detail": {
@@ -45,7 +62,7 @@
         "en": "Projects"
       },
       "detail": {
-        "fr": "deployes en production",
+        "fr": "déployés en production",
         "en": "deployed to production"
       }
     },
@@ -56,7 +73,7 @@
         "en": "Technologies"
       },
       "detail": {
-        "fr": "maitrisees",
+        "fr": "maîtrisées",
         "en": "mastered"
       }
     }

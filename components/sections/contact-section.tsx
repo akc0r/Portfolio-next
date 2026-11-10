@@ -1,122 +1,84 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
-import { Mail, Download, Send } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
-import { contactIconMap } from "@/lib/icons"
+import { Download, Mail, Send } from "lucide-react"
+import { Section } from "@/components/layout/section"
+import { buttonVariants } from "@/components/ui/button"
+import { Reveal } from "@/components/ui/reveal"
 import { SignatureCard } from "@/components/ui/signature-card"
-import { SectionHeading } from "@/components/layout/section-heading"
-import { SECTION_ACCENT } from "@/components/nav/sections"
-import personalData from "@/data/personal.json"
-import navigationData from "@/data/navigation.json"
+import { SocialLinks } from "@/components/ui/social-links"
+import { useLanguage } from "@/contexts/language-context"
+import { personal, ui } from "@/lib/content"
+
+const mailto = `mailto:${personal.email}`
 
 export function ContactSection() {
   const { t } = useLanguage()
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
 
   return (
-    <section id="contact" className="w-full px-6 py-20 relative z-10" ref={ref}>
-      <div className="max-w-4xl mx-auto">
-        <SectionHeading
-          index={7}
-          eyebrow={t(navigationData.ui.getInTouch)}
-          accent={SECTION_ACCENT.contact}
-          title={t(navigationData.navigation.contact)}
-          subtitle={t({
-            fr: "Vous avez un projet ou une opportunite ? N'hesitez pas a me contacter.",
-            en: "Have a project or an opportunity? Don't hesitate to reach out.",
-          })}
+    <Section
+      id="contact"
+      eyebrow={ui.getInTouch}
+      subtitle={{
+        fr: "Vous avez un projet ou une opportunité ? N'hésitez pas à me contacter.",
+        en: "Have a project or an opportunity? Don't hesitate to reach out.",
+      }}
+    >
+      <Reveal
+        delay={0.15}
+        className="glass gradient-border relative overflow-hidden rounded-3xl p-8 md:p-12"
+      >
+        {/* Decorative glows */}
+        <div
+          aria-hidden
+          className="absolute right-0 top-0 size-64 rounded-full bg-primary/8 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="absolute bottom-0 left-0 size-48 rounded-full bg-accent/8 blur-3xl"
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.15, duration: 0.5 }}
-          className="glass rounded-3xl p-8 md:p-12 relative overflow-hidden gradient-border"
-        >
-          {/* Background decorations */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/8 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/8 rounded-full blur-3xl" />
+        <div className="relative z-10 space-y-8">
+          <p className="mx-auto max-w-lg text-center leading-relaxed text-muted-foreground">
+            {t({
+              fr: "Je suis actuellement à la recherche de nouvelles opportunités. Que vous ayez un projet innovant ou une offre intéressante, je serai ravi d'en discuter avec vous.",
+              en: "I'm currently looking for new opportunities. Whether you have an innovative project or an interesting offer, I'd be happy to discuss it with you.",
+            })}
+          </p>
 
-          <div className="relative z-10 space-y-8">
-            {/* Message */}
-            <div className="text-center max-w-lg mx-auto">
-              <p className="text-muted-foreground leading-relaxed">
-                {t({
-                  fr: "Je suis actuellement a la recherche de nouvelles opportunites. Que vous ayez un projet innovant ou une offre interessante, je serai ravi d'en discuter avec vous.",
-                  en: "I'm currently looking for new opportunities. Whether you have an innovative project or an interesting offer, I'd be happy to discuss it with you."
-                })}
-              </p>
-            </div>
+          <SignatureCard className="mx-auto max-w-md rounded-2xl" accent="primary" intensity={10}>
+            <a href={mailto} className="group flex h-full items-center gap-4 p-4">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                <Mail className="size-6 text-primary" aria-hidden />
+              </span>
+              <span>
+                <span className="block text-sm text-muted-foreground">Email</span>
+                <span className="accent-on-hover block font-medium">{personal.email}</span>
+              </span>
+            </a>
+          </SignatureCard>
 
-            {/* Email card */}
-            <SignatureCard className="rounded-2xl max-w-md mx-auto" accent="primary" intensity={10}>
-              <a
-                href={`mailto:${personalData.personal.email}`}
-                className="group flex items-center gap-4 p-4 h-full"
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Mail className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">{t({ fr: "Email", en: "Email" })}</p>
-                  <p className="font-medium accent-on-hover">{personalData.personal.email}</p>
-                </div>
-              </a>
-            </SignatureCard>
+          <SocialLinks variant="labeled" className="justify-center" />
 
-            {/* Social links */}
-            <div className="flex justify-center gap-3">
-              {personalData.personal.contacts.map((contact) => {
-                const Icon = contactIconMap[contact.icon]
-                return (
-                  <motion.a
-                    key={contact.label}
-                    href={contact.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.05, y: -2 }}
-                    className="flex items-center gap-2 px-5 py-3 rounded-2xl glass hover:border-primary/40 transition-colors"
-                  >
-                    {Icon && <Icon className="w-5 h-5 text-primary" />}
-                    <span className="font-medium">{contact.label}</span>
-                  </motion.a>
-                )
-              })}
-            </div>
-
-            {/* CTA buttons */}
-            <div className="flex flex-wrap justify-center gap-4">
-              <motion.a
-                href={`mailto:${personalData.personal.email}`}
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-3 px-8 py-4 rounded-2xl bg-primary text-primary-foreground font-semibold glow-sm text-lg"
-              >
-                <Send className="w-5 h-5" />
-                {t(navigationData.ui.contactMe)}
-              </motion.a>
-              <motion.a
-                href={personalData.personal.cvUrl}
-                download
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex items-center gap-3 px-8 py-4 rounded-2xl glass hover:glass-strong transition-all font-semibold text-lg"
-              >
-                <Download className="w-5 h-5" />
-                {t(navigationData.ui.downloadCv)}
-              </motion.a>
-            </div>
-
-            {/* Availability status */}
-            <p className="text-center text-sm text-muted-foreground font-mono">
-              {t({ fr: "Disponible immediatement", en: "Available immediately" })}
-            </p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <a href={mailto} className={buttonVariants({ variant: "primary", size: "lg" })}>
+              <Send className="size-5" aria-hidden />
+              {t(ui.contactMe)}
+            </a>
+            <a
+              href={personal.cvUrl}
+              download
+              className={buttonVariants({ variant: "glass", size: "lg" })}
+            >
+              <Download className="size-5" aria-hidden />
+              {t(ui.downloadCv)}
+            </a>
           </div>
-        </motion.div>
-      </div>
-    </section>
+
+          <p className="text-center font-mono text-sm text-muted-foreground">
+            {t({ fr: "Disponible immédiatement", en: "Available immediately" })}
+          </p>
+        </div>
+      </Reveal>
+    </Section>
   )
 }

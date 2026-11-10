@@ -1,119 +1,92 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
-import { Rocket, CarFront, Zap, CircleDot, Compass } from "lucide-react"
-import { useLanguage } from "@/contexts/language-context"
+import { Section } from "@/components/layout/section"
+import { Reveal } from "@/components/ui/reveal"
 import { SignatureCard } from "@/components/ui/signature-card"
-import { SectionHeading } from "@/components/layout/section-heading"
-import { SECTION_ACCENT } from "@/components/nav/sections"
-import aboutData from "@/data/about.json"
-import personalData from "@/data/personal.json"
-import navigationData from "@/data/navigation.json"
+import { useLanguage } from "@/contexts/language-context"
+import { aboutText, interests, stats } from "@/lib/content"
+import { fallbackInterestIcon, interestIcons } from "@/lib/icons"
+import { getSection } from "@/lib/sections"
 
-const fade = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5 },
-  }),
-}
+const { accent } = getSection("about")
 
 export function AboutSection() {
   const { t } = useLanguage()
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: "-100px" })
-  const accent = SECTION_ACCENT.about
 
   return (
-    <section id="about" className="w-full px-6 py-20 relative z-10" ref={ref}>
-      <div className="max-w-5xl mx-auto">
-        <SectionHeading
-          index={1}
-          eyebrow={t({ fr: "Profil", en: "Profile" })}
-          accent={accent}
-          title={t(navigationData.navigation.about)}
-          subtitle={t({
-            fr: "Ingenieur passionne par les systemes performants, du backend a l'infrastructure",
-            en: "Engineer passionate about performant systems, from backend to infrastructure",
-          })}
+    <Section
+      id="about"
+      width="lg"
+      eyebrow={{ fr: "Profil", en: "Profile" }}
+      subtitle={{
+        fr: "Du backend distribué aux modèles d'IA : des systèmes performants, pensés pour la production",
+        en: "From distributed backends to AI models: performant systems built for production",
+      }}
+    >
+      <Reveal className="glass gradient-border relative overflow-hidden rounded-3xl p-8 md:p-12">
+        {/* Decorative glows */}
+        <div
+          aria-hidden
+          className="absolute right-0 top-0 size-64 rounded-full bg-primary/8 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="absolute bottom-0 left-0 size-48 rounded-full bg-accent/8 blur-3xl"
         />
 
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={fade}
-          custom={0}
-          className="glass rounded-3xl p-8 md:p-12 relative overflow-hidden gradient-border"
-        >
-          {/* Decorative elements */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/8 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-accent/8 rounded-full blur-3xl" />
+        <div className="relative z-10">
+          <p className="mb-10 border-l-4 border-primary/60 pl-6 text-pretty text-lg leading-relaxed text-muted-foreground">
+            {t(aboutText)}
+          </p>
 
-          <div className="relative z-10">
-            <motion.div variants={fade} custom={1} className="relative mb-10">
-              <div className="absolute -left-4 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-tertiary to-transparent rounded-full" />
-              <p className="text-lg text-muted-foreground leading-relaxed pl-6 text-pretty">
-                {t(aboutData.about)}
-              </p>
-            </motion.div>
-
-            {/* Stats grid */}
-            <motion.div
-              variants={fade}
-              custom={2}
-              className="grid grid-cols-1 sm:grid-cols-3 gap-4 perspective-1000"
-            >
-              {personalData.stats.map((stat, index) => (
-                <SignatureCard key={index} className="rounded-2xl" accent={accent} intensity={10}>
-                  <div className="p-6 text-center h-full flex flex-col justify-center">
-                    <p className="text-4xl font-bold text-aurora mb-1">{stat.value}</p>
-                    <p className="font-semibold text-foreground">{t(stat.label)}</p>
-                    <p className="text-sm text-muted-foreground">{t(stat.detail)}</p>
-                  </div>
-                </SignatureCard>
-              ))}
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* Interests section */}
-        <motion.div
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          variants={fade}
-          custom={3}
-          className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 perspective-1000"
-        >
-          {aboutData.interests.map((interest, index) => {
-            const icons: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
-              rocket: Rocket,
-              car: CarFront,
-              cpu: Zap,
-              volleyball: CircleDot,
-            }
-            const Icon = icons[interest.icon] || Compass
-
-            return (
-              <SignatureCard key={index} className="rounded-2xl" accent={accent} intensity={9}>
-                <div className="group p-6 flex items-start gap-4 h-full">
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: "color-mix(in oklch, var(--card-accent) 14%, transparent)" }}
-                  >
-                    <Icon className="w-6 h-6" style={{ color: "var(--card-accent)" }} />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold mb-1 accent-on-hover">{t(interest.title)}</h3>
-                    <p className="text-sm text-muted-foreground">{t(interest.detail)}</p>
-                  </div>
+          <dl className="perspective-1000 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {stats.map((stat) => (
+              <SignatureCard
+                key={stat.label.en}
+                className="rounded-2xl"
+                accent={accent}
+                intensity={10}
+              >
+                <div className="flex h-full flex-col-reverse justify-center p-6 text-center">
+                  <dt>
+                    <span className="block font-semibold text-foreground">{t(stat.label)}</span>
+                    <span className="block text-sm text-muted-foreground">{t(stat.detail)}</span>
+                  </dt>
+                  <dd className="text-aurora mb-1 text-4xl font-bold">{stat.value}</dd>
                 </div>
               </SignatureCard>
-            )
-          })}
-        </motion.div>
-      </div>
-    </section>
+            ))}
+          </dl>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.2} className="perspective-1000 mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+        {interests.map((interest) => {
+          const Icon = interestIcons[interest.icon] ?? fallbackInterestIcon
+
+          return (
+            <SignatureCard
+              key={interest.title.en}
+              className="rounded-2xl"
+              accent={accent}
+              intensity={9}
+            >
+              <div className="group flex h-full items-start gap-4 p-6">
+                <div
+                  className="flex size-12 shrink-0 items-center justify-center rounded-xl"
+                  style={{ background: "color-mix(in oklch, var(--card-accent) 14%, transparent)" }}
+                >
+                  <Icon className="size-6 text-(--card-accent)" aria-hidden />
+                </div>
+                <div>
+                  <h3 className="accent-on-hover mb-1 font-semibold">{t(interest.title)}</h3>
+                  <p className="text-sm text-muted-foreground">{t(interest.detail)}</p>
+                </div>
+              </div>
+            </SignatureCard>
+          )
+        })}
+      </Reveal>
+    </Section>
   )
 }

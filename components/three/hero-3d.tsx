@@ -1,16 +1,18 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
 import { useReducedMotion } from "framer-motion"
+import { useMediaQuery } from "@/hooks/use-media-query"
+import { cn } from "@/lib/utils"
 
 function HeroOrb({ pulse = false }: { pulse?: boolean }) {
   return (
     <div className="w-full h-full flex items-center justify-center">
       <div
-        className={`w-3/5 aspect-square rounded-full bg-gradient-to-br from-primary via-tertiary to-accent blur-2xl opacity-60 ${
-          pulse ? "animate-pulse-glow" : ""
-        }`}
+        className={cn(
+          "aspect-square w-3/5 rounded-full bg-gradient-to-br from-primary via-tertiary to-accent opacity-60 blur-2xl",
+          pulse && "animate-pulse-glow",
+        )}
       />
     </div>
   )
@@ -28,15 +30,7 @@ const HeroCanvas = dynamic(() => import("./hero-canvas"), {
  */
 export function Hero3D() {
   const reduce = useReducedMotion()
-  const [isDesktop, setIsDesktop] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)")
-    const update = () => setIsDesktop(mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [])
+  const isDesktop = useMediaQuery("(min-width: 768px)")
 
   if (reduce || !isDesktop) {
     return <HeroOrb />

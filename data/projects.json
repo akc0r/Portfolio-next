@@ -1,19 +1,19 @@
 {
   "projects": [
     {
-      "id": "Hardpoint",
+      "id": "NeuroRacer",
       "origin": "Personal",
-      "category": "Data Science",
-      "stack": ["Next.js 16", "Tailwind", "PostgreSQL", "TypeScript"],
-      "image": "/hardpoint.png",
-      "github": "https://github.com/akc0r/Hardpoint",
+      "category": "AI & Data",
+      "stack": ["Next.js 14", "FastAPI", "Python", "Neuroevolution", "AI"],
+      "image": "/NeuroRacer.png",
+      "github": "https://github.com/akc0r/NeuroRacer",
       "title": {
-        "fr": "Hardpoint",
-        "en": "Hardpoint"
+        "fr": "NeuroRacer",
+        "en": "NeuroRacer"
       },
       "description": {
-        "fr": "Application web permettant de creer son propre roaster via les dernieres statistiques des joueurs d'e-sport",
-        "en": "Web application allowing users to create their own roster using the latest e-sports player statistics."
+        "fr": "Simulation de conduite autonome full-stack (Next.js 14, FastAPI) où des agents apprennent à conduire par neuroévolution. Implémentation des algorithmes génétiques pour l'entraînement des agents et dashboard de monitoring temps réel de leurs performances.",
+        "en": "Full-stack autonomous driving simulation (Next.js 14, FastAPI) where agents learn to drive through neuroevolution. Implementation of genetic algorithms for agent training and real-time performance monitoring dashboard."
       }
     },
     {
@@ -46,9 +46,57 @@
       }
     },
     {
+      "id": "LogixPack",
+      "origin": "Personal",
+      "category": "AI & Data",
+      "stack": ["Python", "OR-Tools", "CP-SAT", "Operations Research", "Logistics"],
+      "image": "/logix-pack.png",
+      "github": "https://github.com/akc0r/LogixPack",
+      "title": {
+        "fr": "LogixPack - Optimisation Logistique",
+        "en": "LogixPack — Logistics Optimization"
+      },
+      "description": {
+        "fr": "Conception et implémentation d'une solution hybride (Python, OR-Tools) pour résoudre des problèmes NP-difficiles de chargement sous contraintes LIFO, combinant Programmation par Contraintes (CP-SAT) et heuristiques ad-hoc (First Fit Decreasing, Space Management).",
+        "en": "Design and implementation of a hybrid solution (Python, OR-Tools) to solve NP-hard loading problems under LIFO constraints, combining Constraint Programming (CP-SAT) and ad-hoc heuristics (First Fit Decreasing, Space Management)."
+      }
+    },
+    {
+      "id": "market-prediction",
+      "origin": "University",
+      "category": "AI & Data",
+      "stack": ["Python", "PyTorch", "Pandas"],
+      "image": "/market-prediction.png",
+      "github": "https://github.com/akc0r/Deep-stonks",
+      "title": {
+        "fr": "Prédictions Boursières Match-AI",
+        "en": "Stock Predictions Match-AI"
+      },
+      "description": {
+        "fr": "Modèles de Deep Learning (LSTM/Transformers) pour l'analyse et la prédiction de marchés financiers.",
+        "en": "Deep Learning models (LSTM/Transformers) for financial market analysis and prediction."
+      }
+    },
+    {
+      "id": "Hardpoint",
+      "origin": "Personal",
+      "category": "Web",
+      "stack": ["Next.js 16", "Tailwind", "PostgreSQL", "TypeScript"],
+      "image": "/hardpoint.png",
+      "github": "https://github.com/akc0r/Hardpoint",
+      "title": {
+        "fr": "Hardpoint",
+        "en": "Hardpoint"
+      },
+      "description": {
+        "fr": "Application web permettant de créer son propre roster à partir des dernières statistiques des joueurs d'e-sport.",
+        "en": "Web application allowing users to create their own roster using the latest e-sports player statistics."
+      }
+    },
+    {
       "id": "OpenSettlers",
       "origin": "Personal",
-      "category": "Game",
+      "category": "Application",
       "stack": ["Nuxt.js", "Tailwind", "Java", "Quarkus"],
       "image": "/opensettlers.png",
       "github": "https://github.com/akc0r/OpenSettlers",
@@ -62,35 +110,18 @@
       }
     },
     {
-      "id": "NeuroRacer",
-      "origin": "Personal",
-      "category": "Web",
-      "stack": ["Next.js 14", "FastAPI", "Python", "Neuroevolution", "AI"],
-      "image": "/NeuroRacer.png",
-      "github": "https://github.com/akc0r/NeuroRacer",
+      "id": "mlops-pipeline",
+      "origin": "University",
+      "category": "AI & Data",
+      "stack": ["LakeFS", "Dataiku"],
+      "image": "/mlops.png",
       "title": {
-        "fr": "NeuroRacer",
-        "en": "NeuroRacer"
+        "fr": "Pipeline MLOps Déployé",
+        "en": "Deployed MLOps Pipeline"
       },
       "description": {
-        "fr": "Simulation de conduite autonome full-stack (Next.js 14, FastAPI) où des agents apprennent à conduire par neuroévolution. Implémentation des algorithmes génétiques pour l'entraînement des agents et dashboard de monitoring temps réel de leurs performances.",
-        "en": "Full-stack autonomous driving simulation (Next.js 14, FastAPI) where agents learn to drive through neuroevolution. Implementation of genetic algorithms for agent training and real-time performance monitoring dashboard."
-      }
-    },
-    {
-      "id": "LogixPack",
-      "origin": "Personal",
-      "category": "Application",
-      "stack": ["Python", "OR-Tools", "CP-SAT", "Operations Research", "Logistics"],
-      "image": "/logix-pack.png",
-      "github": "https://github.com/akc0r/LogixPack",
-      "title": {
-        "fr": "LogixPack - Optimisation Logistique",
-        "en": "LogixPack — Logistics Optimization"
-      },
-      "description": {
-        "fr": "Conception et implémentation d'une solution hybride (Python, OR-Tools) pour résoudre des problèmes NP-difficiles de chargement sous contraintes LIFO, combinant Programmation par Contraintes (CP-SAT) et heuristiques ad-hoc (First Fit Decreasing, Space Management).",
-        "en": "Design and implementation of a hybrid solution (Python, OR-Tools) to solve NP-hard loading problems under LIFO constraints, combining Constraint Programming (CP-SAT) and ad-hoc heuristics (First Fit Decreasing, Space Management)."
+        "fr": "Automatisation du cycle de vie des modèles ML avec versioning de données via LakeFS.",
+        "en": "Automation of the ML model lifecycle with data versioning via LakeFS."
       }
     },
     {
@@ -124,25 +155,9 @@
       }
     },
     {
-      "id": "market-prediction",
-      "origin": "University",
-      "category": "Data Science",
-      "stack": ["Python", "PyTorch", "Pandas"],
-      "image": "/market-prediction.png",
-      "github": "https://github.com/akc0r/Deep-stonks",
-      "title": {
-        "fr": "Prédictions Boursières Match-AI",
-        "en": "Stock Predictions Match-AI"
-      },
-      "description": {
-        "fr": "Modèles de Deep Learning (LSTM/Transformers) pour l'analyse et la prédiction de marchés financiers.",
-        "en": "Deep Learning models (LSTM/Transformers) for financial market analysis and prediction."
-      }
-    },
-    {
       "id": "ero2-optimization",
       "origin": "University",
-      "category": "Data Science",
+      "category": "AI & Data",
       "stack": ["Python", "Queuing Theory", "Linear Programming"],
       "image": "/operations-research.png",
       "title": {
@@ -172,7 +187,7 @@
     {
       "id": "leach-simulation",
       "origin": "University",
-      "category": "Data Science",
+      "category": "AI & Data",
       "stack": ["Python", "SimPy", "Next.js"],
       "image": "/leach.png",
       "title": {
@@ -182,21 +197,6 @@
       "description": {
         "fr": "Analyse de performance de réseaux de capteurs sans-fil via simulation événementielle.",
         "en": "Performance analysis of wireless sensor networks (WSN) via event-driven simulation."
-      }
-    },
-    {
-      "id": "mlops-pipeline",
-      "origin": "University",
-      "category": "Data Science",
-      "stack": ["LakeFS", "Dataiku"],
-      "image": "/mlops.png",
-      "title": {
-        "fr": "Pipeline MLOps Déployé",
-        "en": "Deployed MLOps Pipeline"
-      },
-      "description": {
-        "fr": "Automatisation du cycle de vie des modèles ML avec versioning de données via LakeFS.",
-        "en": "Automation of the ML model lifecycle with data versioning via LakeFS."
       }
     },
     {
@@ -247,7 +247,7 @@
     {
       "id": "eda-formula1",
       "origin": "University",
-      "category": "Data Science",
+      "category": "AI & Data",
       "stack": ["Python", "Pandas", "Altair"],
       "image": "/EDA.png",
       "title": {

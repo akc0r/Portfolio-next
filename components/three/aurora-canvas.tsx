@@ -1,13 +1,24 @@
 "use client"
 
-import { useMemo, useRef } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Canvas, useFrame } from "@react-three/fiber"
 import { MathUtils, type Group, type Mesh, type Points as ThreePoints } from "three"
 import { useTheme } from "next-themes"
-import { usePointer } from "./use-pointer"
+import { useMediaQuery } from "@/hooks/use-media-query"
 import { brandHexes } from "@/lib/palette"
+import { usePointer } from "./use-pointer"
 
-/* A drifting field of stars filling a cube around the camera. */
+/** Random xyz coordinates for `count` points inside a cube of side `spread`. */
+function randomPositions(count: number, spread: number): Float32Array {
+  const positions = new Float32Array(count * 3)
+  for (let i = 0; i < positions.length; i++) {
+    positions[i] = (Math.random() - 0.5) * spread
+  }
+  return positions
+}
+
+/* A drifting field of stars filling a cube around the camera. The layout is
+   generated once per mount — give the component a `key` to regenerate it. */
 function StarField({
   count,
   color,
@@ -21,15 +32,7 @@ function StarField({
 }) {
   const ref = useRef<ThreePoints>(null)
 
-  const positions = useMemo(() => {
-    const arr = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) {
-      arr[i * 3] = (Math.random() - 0.5) * spread
-      arr[i * 3 + 1] = (Math.random() - 0.5) * spread
-      arr[i * 3 + 2] = (Math.random() - 0.5) * spread
-    }
-    return arr
-  }, [count, spread])
+  const [positions] = useState(() => randomPositions(count, spread))
 
   useFrame((_, delta) => {
     if (ref.current) ref.current.rotation.y += delta * 0.015
@@ -85,23 +88,28 @@ function Scene({ isLight }: { isLight: boolean }) {
 
   useFrame(() => {
     if (!group.current) return
-    group.current.rotation.y = MathUtils.lerp(group.current.rotation.y, pointer.current.x * 0.18, 0.04)
-    group.current.rotation.x = MathUtils.lerp(group.current.rotation.x, -pointer.current.y * 0.12, 0.04)
+    group.current.rotation.y = MathUtils.lerp(
+      group.current.rotation.y,
+      pointer.current.x * 0.18,
+      0.04,
+    )
+    group.current.rotation.x = MathUtils.lerp(
+      group.current.rotation.x,
+      -pointer.current.y * 0.12,
+      0.04,
+    )
   })
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768
-  const count = isMobile ? 1100 : 2600
+  // Fewer stars on phones, to spare their GPU.
+  const isMobile = useMediaQuery("(max-width: 767px)")
+  const starCount = isMobile ? 1100 : 2600
 
   // Brand colors derived from the live CSS hues (see lib/palette.ts).
   const c = useMemo(() => brandHexes(isLight), [isLight])
 
   return (
     <group ref={group}>
-      <StarField
-        count={count}
-        color={c.star}
-        opacity={isLight ? 0.45 : 0.85}
-      />
+      <StarField key={starCount} count={starCount} color={c.star} opacity={isLight ? 0.45 : 0.85} />
       <FloatingShape position={[-7, 2.5, -3]} scale={1.8} color={c.primary} speed={0.12} />
       <FloatingShape position={[7.5, -2, -2]} scale={1.3} color={c.accent} speed={0.16} />
       <FloatingShape position={[5, 3.5, -5]} scale={1} color={c.tertiary} speed={0.1} />

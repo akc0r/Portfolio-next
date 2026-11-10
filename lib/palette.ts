@@ -13,10 +13,7 @@
 
 /** Linear-light channel → 8-bit sRGB, clamped to the displayable range. */
 function toByte(linear: number): number {
-  const v =
-    linear <= 0.0031308
-      ? 12.92 * linear
-      : 1.055 * Math.pow(linear, 1 / 2.4) - 0.055
+  const v = linear <= 0.0031308 ? 12.92 * linear : 1.055 * Math.pow(linear, 1 / 2.4) - 0.055
   return Math.round(Math.min(1, Math.max(0, v)) * 255)
 }
 
@@ -52,9 +49,9 @@ export interface BrandHexes {
   primary: string
   /** Deep brand color — the crystal body / floor lightformer. */
   primaryDeep: string
-  /** Cool accent — cyan-family lights and shapes. */
+  /** Secondary accent — lights and shapes. */
   accent: string
-  /** Warm highlight — magenta-family ring. */
+  /** Warm highlight — ring lightformer. */
   tertiary: string
   /** Drifting starfield tint. */
   star: string
@@ -66,9 +63,10 @@ export interface BrandHexes {
  * backgrounds; only the hue comes from globals.css.
  */
 export function brandHexes(isLight: boolean): BrandHexes {
-  const hP = cssHue("--h-primary", 292)
-  const hA = cssHue("--h-accent", 207)
-  const hT = cssHue("--h-tertiary", 332)
+  // Fallbacks mirror the :root values in globals.css (used during SSR only).
+  const hP = cssHue("--h-primary", 293)
+  const hA = cssHue("--h-accent", 283)
+  const hT = cssHue("--h-tertiary", 308)
 
   return {
     primary: oklchToHex(isLight ? 0.55 : 0.7, 0.21, hP),

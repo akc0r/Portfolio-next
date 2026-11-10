@@ -55,8 +55,16 @@ function Crystal({ c }: { c: BrandHexes }) {
     if (group.current) {
       // Pointer-follow rotation, damped while the user is actively dragging.
       const follow = dragging.current ? 0.15 : 0.6
-      group.current.rotation.y = MathUtils.lerp(group.current.rotation.y, pointer.current.x * follow, 0.05)
-      group.current.rotation.x = MathUtils.lerp(group.current.rotation.x, -pointer.current.y * follow * 0.66, 0.05)
+      group.current.rotation.y = MathUtils.lerp(
+        group.current.rotation.y,
+        pointer.current.x * follow,
+        0.05,
+      )
+      group.current.rotation.x = MathUtils.lerp(
+        group.current.rotation.x,
+        -pointer.current.y * follow * 0.66,
+        0.05,
+      )
     }
 
     // Elastic release: pull decays back to zero when the grab ends.
@@ -146,9 +154,21 @@ export default function HeroCanvas() {
           what gives the metal surface its iridescent multi-hue reflections. */}
       <Environment resolution={256} frames={1}>
         <Lightformer form="circle" intensity={3} position={[3, 2, 2]} scale={4} color={c.primary} />
-        <Lightformer form="circle" intensity={3} position={[-4, -1, 2]} scale={4} color={c.accent} />
+        <Lightformer
+          form="circle"
+          intensity={3}
+          position={[-4, -1, 2]}
+          scale={4}
+          color={c.accent}
+        />
         <Lightformer form="ring" intensity={2} position={[0, 3, -3]} scale={5} color={c.tertiary} />
-        <Lightformer form="rect" intensity={1.5} position={[0, -4, 1]} scale={[8, 3, 1]} color={c.primaryDeep} />
+        <Lightformer
+          form="rect"
+          intensity={1.5}
+          position={[0, -4, 1]}
+          scale={[8, 3, 1]}
+          color={c.primaryDeep}
+        />
       </Environment>
     </Canvas>
   )

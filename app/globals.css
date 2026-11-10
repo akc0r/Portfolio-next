@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -24,10 +24,10 @@
 :root {
   /* ---- Brand hues — MONOCHROME VIOLET (kept within a tight band so every
          section shares one tint; variety comes from lightness/chroma, not hue) ---- */
-  --h-primary: 293;   /* violet — signature brand color (CTAs / links)   */
-  --h-accent: 283;    /* cooler violet nuance — soft, lighter secondary  */
-  --h-tertiary: 308;  /* warmer violet nuance — deeper purple highlight  */
-  --h-neutral: 292;   /* subtle violet tint on bg / text / borders       */
+  --h-primary: 293; /* violet — signature brand color (CTAs / links)   */
+  --h-accent: 283; /* cooler violet nuance — soft, lighter secondary  */
+  --h-tertiary: 308; /* warmer violet nuance — deeper purple highlight  */
+  --h-neutral: 292; /* subtle violet tint on bg / text / borders       */
 
   /* ---- Brand chroma (saturation per role) ---- */
   --c-primary: 0.22;
@@ -55,22 +55,22 @@
   --secondary: oklch(0.21 0.035 var(--h-neutral));
   --secondary-foreground: oklch(0.92 0.012 var(--h-neutral));
   --muted: oklch(0.22 0.03 var(--h-neutral));
-  --muted-foreground: oklch(0.70 0.035 var(--h-neutral));
-  --accent: oklch(0.80 var(--c-accent) var(--h-accent));
+  --muted-foreground: oklch(0.7 0.035 var(--h-neutral));
+  --accent: oklch(0.8 var(--c-accent) var(--h-accent));
   --accent-foreground: oklch(0.12 0.03 var(--h-neutral));
   --tertiary: oklch(0.72 var(--c-tertiary) var(--h-tertiary));
   --destructive: oklch(0.62 0.24 18);
   --destructive-foreground: oklch(0.96 0 0);
   --border: oklch(0.34 0.045 var(--h-neutral) / 0.4);
-  --input: oklch(0.20 0.035 var(--h-neutral));
+  --input: oklch(0.2 0.035 var(--h-neutral));
   --ring: oklch(0.67 var(--c-primary) var(--h-primary));
   --chart-1: oklch(0.67 var(--c-primary) var(--h-primary));
-  --chart-2: oklch(0.80 var(--c-accent) var(--h-accent));
+  --chart-2: oklch(0.8 var(--c-accent) var(--h-accent));
   --chart-3: oklch(0.72 var(--c-tertiary) var(--h-tertiary));
   --chart-4: oklch(0.62 0.18 var(--h-tertiary));
-  --chart-5: oklch(0.85 0.10 var(--h-accent));
+  --chart-5: oklch(0.85 0.1 var(--h-accent));
   --glow-primary: oklch(0.67 var(--c-primary) var(--h-primary) / 0.45);
-  --glow-accent: oklch(0.80 var(--c-accent) var(--h-accent) / 0.35);
+  --glow-accent: oklch(0.8 var(--c-accent) var(--h-accent) / 0.35);
   --glow-tertiary: oklch(0.72 var(--c-tertiary) var(--h-tertiary) / 0.3);
   --star-color: oklch(0.95 0.02 var(--h-neutral));
   --grid-color: oklch(0.65 0.12 var(--h-primary) / 0.05);
@@ -79,18 +79,18 @@
 /* Light theme - Luminous lavender daylight with violet/cyan accents */
 .light {
   --background: oklch(0.98 0.008 var(--h-neutral));
-  --foreground: oklch(0.20 0.035 var(--h-neutral));
+  --foreground: oklch(0.2 0.035 var(--h-neutral));
   --card: oklch(1 0 0 / 0.78);
-  --card-foreground: oklch(0.20 0.035 var(--h-neutral));
+  --card-foreground: oklch(0.2 0.035 var(--h-neutral));
   --popover: oklch(0.99 0.006 var(--h-neutral));
-  --popover-foreground: oklch(0.20 0.035 var(--h-neutral));
+  --popover-foreground: oklch(0.2 0.035 var(--h-neutral));
   --primary: oklch(0.55 var(--c-primary) var(--h-primary));
   --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.94 0.012 var(--h-neutral));
   --secondary-foreground: oklch(0.28 0.035 var(--h-neutral));
   --muted: oklch(0.93 0.012 var(--h-neutral));
   --muted-foreground: oklch(0.48 0.03 var(--h-neutral));
-  --accent: oklch(0.60 var(--c-accent) var(--h-accent));
+  --accent: oklch(0.6 var(--c-accent) var(--h-accent));
   --accent-foreground: oklch(0.99 0 0);
   --tertiary: oklch(0.58 var(--c-tertiary) var(--h-tertiary));
   --destructive: oklch(0.58 0.24 18);
@@ -99,20 +99,21 @@
   --input: oklch(0.96 0.008 var(--h-neutral));
   --ring: oklch(0.55 var(--c-primary) var(--h-primary));
   --chart-1: oklch(0.55 var(--c-primary) var(--h-primary));
-  --chart-2: oklch(0.60 var(--c-accent) var(--h-accent));
+  --chart-2: oklch(0.6 var(--c-accent) var(--h-accent));
   --chart-3: oklch(0.58 var(--c-tertiary) var(--h-tertiary));
-  --chart-4: oklch(0.48 0.20 var(--h-tertiary));
-  --chart-5: oklch(0.70 0.12 var(--h-accent));
+  --chart-4: oklch(0.48 0.2 var(--h-tertiary));
+  --chart-5: oklch(0.7 0.12 var(--h-accent));
   --glow-primary: oklch(0.55 var(--c-primary) var(--h-primary) / 0.22);
-  --glow-accent: oklch(0.60 var(--c-accent) var(--h-accent) / 0.18);
+  --glow-accent: oklch(0.6 var(--c-accent) var(--h-accent) / 0.18);
   --glow-tertiary: oklch(0.58 var(--c-tertiary) var(--h-tertiary) / 0.15);
-  --star-color: oklch(0.40 0.04 var(--h-neutral));
+  --star-color: oklch(0.4 0.04 var(--h-neutral));
   --grid-color: oklch(0.45 0.1 var(--h-primary) / 0.06);
 }
 
 @theme inline {
-  --font-sans: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
-  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', monospace;
+  /* Loaded by next/font in app/layout.tsx */
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -155,6 +156,16 @@
     scroll-behavior: smooth;
     scroll-snap-type: y proximity;
   }
+  /* Tailwind v4 resets buttons to the default cursor — restore the affordance. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  /* Clear, consistent keyboard focus on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
   /* Selection */
   ::selection {
     background: var(--primary);
@@ -172,13 +183,6 @@
   border: 1px solid oklch(0.55 0.08 var(--h-primary) / 0.16);
 }
 
-.dark .glass-strong {
-  background: oklch(0.15 0.032 var(--h-neutral) / 0.8);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
-  border: 1px solid oklch(0.6 0.09 var(--h-primary) / 0.22);
-}
-
 .light .glass {
   background: oklch(1 0 0 / 0.66);
   backdrop-filter: blur(20px) saturate(140%);
@@ -187,37 +191,22 @@
   box-shadow: 0 4px 30px oklch(0.5 0.1 var(--h-primary) / 0.06);
 }
 
-.light .glass-strong {
-  background: oklch(1 0 0 / 0.88);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
-  border: 1px solid oklch(0.78 0.02 var(--h-neutral) / 0.6);
-  box-shadow: 0 8px 40px oklch(0.5 0.1 var(--h-primary) / 0.1);
+/* Glass surfaces that are links or buttons. Written as plain CSS because the
+   .glass rules above are unlayered and would override Tailwind hover utilities. */
+.glass.glass-interactive:hover {
+  border-color: color-mix(in oklch, var(--primary) 50%, transparent);
 }
 
 /* ============================================================
    GLOW
    ============================================================ */
-.glow {
-  box-shadow: 0 0 30px var(--glow-primary), 0 0 60px var(--glow-accent);
-}
-
 .glow-sm {
   box-shadow: 0 0 18px var(--glow-primary);
 }
 
-.text-glow {
-  text-shadow: 0 0 24px var(--glow-primary);
-}
-
 /* Aurora gradient text */
 .text-aurora {
-  background: linear-gradient(
-    110deg,
-    var(--primary) 0%,
-    var(--tertiary) 45%,
-    var(--accent) 100%
-  );
+  background: linear-gradient(110deg, var(--primary) 0%, var(--tertiary) 45%, var(--accent) 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -253,13 +242,15 @@
   border-radius: var(--radius);
 }
 .gradient-border::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(135deg, var(--primary), var(--tertiary), var(--accent));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   opacity: 0.5;
@@ -275,13 +266,6 @@
 .perspective-2000 {
   perspective: 2000px;
 }
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
 /* Text that lights up with a card's accent on hover (reads --card-accent,
    set by SignatureCard; the trigger is the inner `.group` wrapper). */
 .accent-on-hover {
@@ -289,21 +273,6 @@
 }
 .group:hover .accent-on-hover {
   color: var(--card-accent);
-}
-
-/* Glare overlay used inside tilt cards */
-.tilt-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at var(--glare-x, 50%) var(--glare-y, 50%),
-    oklch(1 0 0 / 0.12),
-    transparent 45%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
 }
 
 /* ============================================================
@@ -316,33 +285,61 @@
 }
 
 .dark .gradient-bg::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 90% 70% at 12% 8%, oklch(0.67 0.21 var(--h-primary) / 0.16), transparent 55%),
-    radial-gradient(ellipse 80% 60% at 88% 30%, oklch(0.72 0.23 var(--h-tertiary) / 0.12), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 70% 92%, oklch(0.80 0.13 var(--h-accent) / 0.12), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 30% 70%, oklch(0.55 0.18 var(--h-primary) / 0.1), transparent 55%),
+    radial-gradient(
+      ellipse 90% 70% at 12% 8%,
+      oklch(0.67 0.21 var(--h-primary) / 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 88% 30%,
+      oklch(0.72 0.23 var(--h-tertiary) / 0.12),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 90% 70% at 70% 92%,
+      oklch(0.8 0.13 var(--h-accent) / 0.12),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 30% 70%,
+      oklch(0.55 0.18 var(--h-primary) / 0.1),
+      transparent 55%
+    ),
     var(--background);
   z-index: -2;
 }
 
 .light .gradient-bg::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 90% 70% at 12% 8%, oklch(0.55 0.23 var(--h-primary) / 0.1), transparent 55%),
-    radial-gradient(ellipse 80% 60% at 88% 30%, oklch(0.58 0.24 var(--h-tertiary) / 0.08), transparent 55%),
-    radial-gradient(ellipse 90% 70% at 70% 92%, oklch(0.60 0.15 var(--h-accent) / 0.09), transparent 55%),
+    radial-gradient(
+      ellipse 90% 70% at 12% 8%,
+      oklch(0.55 0.23 var(--h-primary) / 0.1),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 88% 30%,
+      oklch(0.58 0.24 var(--h-tertiary) / 0.08),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 90% 70% at 70% 92%,
+      oklch(0.6 0.15 var(--h-accent) / 0.09),
+      transparent 55%
+    ),
     var(--background);
   z-index: -2;
 }
 
 /* Subtle perspective grid floor */
 .gradient-bg::after {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   background-image:
@@ -370,66 +367,59 @@
    ANIMATIONS
    ============================================================ */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px var(--glow-primary), 0 0 40px var(--glow-accent); }
-  50% { box-shadow: 0 0 40px var(--glow-primary), 0 0 80px var(--glow-accent); }
+  0%,
+  100% {
+    box-shadow:
+      0 0 20px var(--glow-primary),
+      0 0 40px var(--glow-accent);
+  }
+  50% {
+    box-shadow:
+      0 0 40px var(--glow-primary),
+      0 0 80px var(--glow-accent);
+  }
 }
 .animate-pulse-glow {
   animation: pulse-glow 4s ease-in-out infinite;
 }
 
 @keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 .animate-float-slow {
   animation: float-slow 6s ease-in-out infinite;
 }
 
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-
-@keyframes progress-fill {
-  0% { width: 0; }
-  100% { width: var(--progress); }
-}
-
 /* ============================================================
    SCROLLBAR
    ============================================================ */
-.dark::-webkit-scrollbar { width: 9px; }
-.dark::-webkit-scrollbar-track { background: oklch(0.12 0.025 var(--h-neutral)); }
+.dark::-webkit-scrollbar {
+  width: 9px;
+}
+.dark::-webkit-scrollbar-track {
+  background: oklch(0.12 0.025 var(--h-neutral));
+}
 .dark::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--primary), var(--accent));
   border-radius: 5px;
   border: 2px solid oklch(0.12 0.025 var(--h-neutral));
 }
-.light::-webkit-scrollbar { width: 9px; }
-.light::-webkit-scrollbar-track { background: oklch(0.94 0.008 var(--h-neutral)); }
+.light::-webkit-scrollbar {
+  width: 9px;
+}
+.light::-webkit-scrollbar-track {
+  background: oklch(0.94 0.008 var(--h-neutral));
+}
 .light::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--primary), var(--accent));
   border-radius: 5px;
   border: 2px solid oklch(0.94 0.008 var(--h-neutral));
-}
-
-/* ============================================================
-   SKILL BAR
-   ============================================================ */
-.skill-bar {
-  position: relative;
-  height: 6px;
-  background: var(--muted);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.skill-bar-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  border-radius: 3px;
-  transition: width 1s ease-out;
 }
 
 /* ============================================================
@@ -447,7 +437,11 @@
   html {
     scroll-snap-type: none !important;
   }
-  .text-aurora-animated { animation: none; }
+  .text-aurora-animated {
+    animation: none;
+  }
   .animate-pulse-glow,
-  .animate-float-slow { animation: none; }
+  .animate-float-slow {
+    animation: none;
+  }
 }

@@ -22,7 +22,8 @@
           "fr": "Extension du module de matching IA (OpenAI API) : refonte du prompt engineering et amélioration de la pertinence des suggestions candidats",
           "en": "Expansion of the AI matching module (OpenAI API): prompt engineering refactoring and enhancement of candidate suggestion relevance"
         }
-      ]
+      ],
+      "stack": ["Node.js", "Express", "Jenkins", "Docker", "OpenAI API"]
     },
     {
       "sortDate": "2024-09",
@@ -46,7 +47,8 @@
           "fr": "Déploiement sécurisé avec Docker, pipelines CI et bonnes pratiques de sécurité",
           "en": "Hardened deployment with Docker images, CI pipelines, and security best practices"
         }
-      ]
+      ],
+      "stack": ["React", "Node.js", "WebSockets", "Docker", "CI"]
     },
     {
       "sortDate": "2023-03",
@@ -70,7 +72,8 @@
           "fr": "Support utilisateur et rédaction de documentation technique",
           "en": "Provided user support and produced technical documentation"
         }
-      ]
+      ],
+      "stack": ["Windev", "PHP", "Bootstrap"]
     }
   ]
 }

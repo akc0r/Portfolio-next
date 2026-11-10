@@ -1,10 +1,5 @@
-type AccentKey = "primary" | "accent" | "tertiary"
-
-const ACCENT: Record<AccentKey, string> = {
-  primary: "var(--primary)",
-  accent: "var(--accent)",
-  tertiary: "var(--tertiary)",
-}
+import { ACCENT_COLOR } from "@/lib/accent"
+import type { AccentKey } from "@/types/portfolio"
 
 interface SectionHeadingProps {
   index: number
@@ -20,35 +15,51 @@ interface SectionHeadingProps {
  * giant ghost index behind it. One consistent "voice" from start to finish;
  * the per-section accent ties each section to its color identity.
  */
-export function SectionHeading({ index, eyebrow, title, subtitle, accent = "primary" }: SectionHeadingProps) {
-  const color = ACCENT[accent]
-  const nn = String(index).padStart(2, "0")
+export function SectionHeading({
+  index,
+  eyebrow,
+  title,
+  subtitle,
+  accent = "primary",
+}: SectionHeadingProps) {
+  const color = ACCENT_COLOR[accent]
+  const number = String(index).padStart(2, "0")
 
   return (
-    <div className="relative text-center mb-12 md:mb-16">
+    <div className="relative mb-12 text-center md:mb-16">
       {/* Ghost index watermark */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-9 md:-top-12 font-mono font-bold text-[6rem] md:text-[9rem] leading-none text-foreground/[0.035] select-none"
+        className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 select-none font-mono text-[6rem] font-bold leading-none text-foreground/[0.035] md:-top-12 md:text-[9rem]"
       >
-        {nn}
+        {number}
       </span>
 
       {/* Numbered eyebrow */}
-      <div className="relative inline-flex items-center gap-3 mb-5">
-        <span className="h-px w-8 md:w-12" style={{ background: `linear-gradient(to right, transparent, ${color})` }} />
+      <div className="relative mb-5 inline-flex items-center gap-3">
+        <span
+          aria-hidden
+          className="h-px w-8 md:w-12"
+          style={{ background: `linear-gradient(to right, transparent, ${color})` }}
+        />
         <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          <span style={{ color }}>{nn}</span>
+          <span style={{ color }}>{number}</span>
           <span className="mx-2 text-muted-foreground/40">/</span>
           {eyebrow}
         </span>
-        <span className="h-px w-8 md:w-12" style={{ background: `linear-gradient(to left, transparent, ${color})` }} />
+        <span
+          aria-hidden
+          className="h-px w-8 md:w-12"
+          style={{ background: `linear-gradient(to left, transparent, ${color})` }}
+        />
       </div>
 
-      <h2 className="relative text-3xl md:text-5xl font-bold tracking-tight mb-4 text-balance">{title}</h2>
+      <h2 className="relative mb-4 text-balance text-3xl font-bold tracking-tight md:text-5xl">
+        {title}
+      </h2>
 
       {subtitle && (
-        <p className="relative text-muted-foreground max-w-2xl mx-auto text-pretty">{subtitle}</p>
+        <p className="relative mx-auto max-w-2xl text-pretty text-muted-foreground">{subtitle}</p>
       )}
     </div>
   )

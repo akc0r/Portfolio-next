@@ -2,14 +2,9 @@
 
 import { useRef, type ReactNode, type PointerEvent, type CSSProperties } from "react"
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion"
-
-type AccentKey = "primary" | "accent" | "tertiary"
-
-const ACCENT: Record<AccentKey, string> = {
-  primary: "var(--primary)",
-  accent: "var(--accent)",
-  tertiary: "var(--tertiary)",
-}
+import { ACCENT_COLOR } from "@/lib/accent"
+import { cn } from "@/lib/utils"
+import type { AccentKey } from "@/types/portfolio"
 
 interface SignatureCardProps {
   children: ReactNode
@@ -33,7 +28,7 @@ interface SignatureCardProps {
  */
 export function SignatureCard({
   children,
-  className = "",
+  className,
   accent = "primary",
   label,
   index,
@@ -42,7 +37,6 @@ export function SignatureCard({
 }: SignatureCardProps) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
-  const color = ACCENT[accent]
   const enable3d = tilt && !reduce
 
   const px = useMotionValue(0.5)
@@ -70,13 +64,14 @@ export function SignatureCard({
   }
 
   const rootStyle = {
-    "--card-accent": color,
+    "--card-accent": ACCENT_COLOR[accent],
     ...(enable3d
       ? { rotateX, rotateY, transformStyle: "preserve-3d", transformPerspective: 1000 }
       : {}),
   } as unknown as CSSProperties
 
-  const tick = "pointer-events-none absolute w-3.5 h-3.5 opacity-25 transition-all duration-300 group-hover/sig:opacity-90 group-hover/sig:w-5 group-hover/sig:h-5"
+  const tick =
+    "pointer-events-none absolute w-3.5 h-3.5 opacity-25 transition-all duration-300 group-hover/sig:opacity-90 group-hover/sig:w-5 group-hover/sig:h-5"
 
   return (
     <motion.div
@@ -86,7 +81,7 @@ export function SignatureCard({
       whileHover={enable3d ? { z: 22 } : undefined}
       transition={spring}
       style={rootStyle}
-      className={`group/sig relative ${className}`}
+      className={cn("group/sig relative", className)}
     >
       {/* Glass body (clips the inner glows) */}
       <div className="relative h-full overflow-hidden rounded-[inherit] glass">
@@ -101,7 +96,9 @@ export function SignatureCard({
         {/* Top hairline */}
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-40 transition-opacity duration-300 group-hover/sig:opacity-100"
-          style={{ background: "linear-gradient(90deg, transparent, var(--card-accent), transparent)" }}
+          style={{
+            background: "linear-gradient(90deg, transparent, var(--card-accent), transparent)",
+          }}
         />
 
         <div className="relative z-10 flex h-full flex-col">
@@ -109,7 +106,9 @@ export function SignatureCard({
             <div className="flex items-center justify-between px-5 pt-4 font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground/70">
               <span>{label}</span>
               {index !== undefined && (
-                <span style={{ color: "var(--card-accent)" }}>{String(index).padStart(2, "0")}</span>
+                <span style={{ color: "var(--card-accent)" }}>
+                  {String(index).padStart(2, "0")}
+                </span>
               )}
             </div>
           )}
@@ -131,8 +130,14 @@ export function SignatureCard({
       />
 
       {/* Diagonal corner ticks (HUD accents) */}
-      <span className={`${tick} top-2 left-2 border-t-2 border-l-2 rounded-tl-md`} style={{ borderColor: "var(--card-accent)" }} />
-      <span className={`${tick} bottom-2 right-2 border-b-2 border-r-2 rounded-br-md`} style={{ borderColor: "var(--card-accent)" }} />
+      <span
+        className={`${tick} top-2 left-2 border-t-2 border-l-2 rounded-tl-md`}
+        style={{ borderColor: "var(--card-accent)" }}
+      />
+      <span
+        className={`${tick} bottom-2 right-2 border-b-2 border-r-2 rounded-br-md`}
+        style={{ borderColor: "var(--card-accent)" }}
+      />
     </motion.div>
   )
 }
