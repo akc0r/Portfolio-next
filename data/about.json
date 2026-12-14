@@ -48,5 +48,51 @@
       },
       "icon": "cpu"
     }
+  ],
+  "domains": [
+    {
+      "title": {
+        "fr": "Backend & APIs",
+        "en": "Backend & APIs"
+      },
+      "detail": {
+        "fr": "Des APIs fiables et typées : l'API Node.js/Express d'une plateforme SaaS de recrutement chez AMA European Consulting, des services FastAPI et Django.",
+        "en": "Reliable, typed APIs: the Node.js/Express API of a SaaS recruitment platform at AMA European Consulting, FastAPI and Django services."
+      },
+      "tags": ["Node.js", "Express", "FastAPI", "Django"]
+    },
+    {
+      "title": {
+        "fr": "IA & LLM",
+        "en": "AI & LLMs"
+      },
+      "detail": {
+        "fr": "Mettre des modèles au travail : matching de candidats avec l'API OpenAI, agents entraînés par neuroévolution (NeuroRacer), prédiction de marchés en LSTM/Transformers.",
+        "en": "Putting models to work: candidate matching with the OpenAI API, agents trained by neuroevolution (NeuroRacer), LSTM/Transformer market prediction."
+      },
+      "tags": ["OpenAI API", "PyTorch", "Neuroevolution", "OR-Tools"]
+    },
+    {
+      "title": {
+        "fr": "Systèmes distribués",
+        "en": "Distributed systems"
+      },
+      "detail": {
+        "fr": "Des architectures qui tiennent la charge : TinyInsta orchestre Cassandra, Redis, Elasticsearch, Neo4j et MinIO sur Kubernetes.",
+        "en": "Architectures that hold the load: TinyInsta orchestrates Cassandra, Redis, Elasticsearch, Neo4j and MinIO on Kubernetes."
+      },
+      "tags": ["Kubernetes", "Cassandra", "Redis", "Elasticsearch"]
+    },
+    {
+      "title": {
+        "fr": "DevOps",
+        "en": "DevOps"
+      },
+      "detail": {
+        "fr": "Du commit à la prod : pipeline Jenkins complet (tests, versioning Docker, publication npm, déploiements par release tags) et déploiement sur Kubernetes.",
+        "en": "From commit to production: a full Jenkins pipeline (tests, Docker versioning, npm publishing, tag-based deployments) and Kubernetes deployments."
+      },
+      "tags": ["Jenkins", "Docker", "Kubernetes", "CI/CD"]
+    }
   ]
 }

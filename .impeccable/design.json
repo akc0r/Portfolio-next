@@ -1,0 +1,467 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T13:02:16+00:00",
+  "title": "Design System: Julien Glin Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "oklch(0.955 0.017 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 80)",
+          "oklch(0.27 0.01 80)",
+          "oklch(0.39 0.013 80)",
+          "oklch(0.51 0.016 80)",
+          "oklch(0.63 0.015 80)",
+          "oklch(0.75 0.012 80)",
+          "oklch(0.86 0.009 80)",
+          "oklch(0.95 0.007 80)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Light Leaf",
+        "canonical": "oklch(0.978 0.009 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 80)",
+          "oklch(0.27 0.005 80)",
+          "oklch(0.39 0.007 80)",
+          "oklch(0.51 0.008 80)",
+          "oklch(0.63 0.008 80)",
+          "oklch(0.75 0.006 80)",
+          "oklch(0.86 0.005 80)",
+          "oklch(0.95 0.004 80)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy-Black Ink",
+        "canonical": "oklch(0.23 0.025 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.01 262)",
+          "oklch(0.27 0.015 262)",
+          "oklch(0.39 0.019 262)",
+          "oklch(0.51 0.024 262)",
+          "oklch(0.63 0.022 262)",
+          "oklch(0.75 0.018 262)",
+          "oklch(0.86 0.014 262)",
+          "oklch(0.95 0.01 262)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(0.46 0.022 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.009 262)",
+          "oklch(0.27 0.013 262)",
+          "oklch(0.39 0.017 262)",
+          "oklch(0.51 0.021 262)",
+          "oklch(0.63 0.019 262)",
+          "oklch(0.75 0.016 262)",
+          "oklch(0.86 0.012 262)",
+          "oklch(0.95 0.009 262)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.23 0.025 262 / 0.14)",
+        "tonalRamp": [
+          "oklch(0.15 0.01 262)",
+          "oklch(0.27 0.015 262)",
+          "oklch(0.39 0.019 262)",
+          "oklch(0.51 0.024 262)",
+          "oklch(0.63 0.022 262)",
+          "oklch(0.75 0.018 262)",
+          "oklch(0.86 0.014 262)",
+          "oklch(0.95 0.01 262)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Vermilion",
+        "canonical": "oklch(0.535 0.19 34)",
+        "tonalRamp": [
+          "oklch(0.15 0.079 34)",
+          "oklch(0.27 0.113 34)",
+          "oklch(0.39 0.146 34)",
+          "oklch(0.51 0.179 34)",
+          "oklch(0.63 0.168 34)",
+          "oklch(0.75 0.135 34)",
+          "oklch(0.86 0.104 34)",
+          "oklch(0.95 0.079 34)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "oklch(0.985 0.006 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 80)",
+          "oklch(0.27 0.004 80)",
+          "oklch(0.39 0.005 80)",
+          "oklch(0.51 0.006 80)",
+          "oklch(0.63 0.005 80)",
+          "oklch(0.75 0.004 80)",
+          "oklch(0.86 0.004 80)",
+          "oklch(0.95 0.004 80)"
+        ]
+      },
+      "sand": {
+        "role": "secondary",
+        "displayName": "Sand",
+        "canonical": "oklch(0.84 0.055 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.023 70)",
+          "oklch(0.27 0.033 70)",
+          "oklch(0.39 0.042 70)",
+          "oklch(0.51 0.052 70)",
+          "oklch(0.63 0.049 70)",
+          "oklch(0.75 0.039 70)",
+          "oklch(0.86 0.03 70)",
+          "oklch(0.95 0.023 70)"
+        ]
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Warm Paper (dark)",
+        "canonical": "oklch(0.19 0.018 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 262)",
+          "oklch(0.27 0.011 262)",
+          "oklch(0.39 0.014 262)",
+          "oklch(0.51 0.017 262)",
+          "oklch(0.63 0.016 262)",
+          "oklch(0.75 0.013 262)",
+          "oklch(0.86 0.01 262)",
+          "oklch(0.95 0.008 262)"
+        ]
+      },
+      "paper-2-dark": {
+        "role": "neutral",
+        "displayName": "Light Leaf (dark)",
+        "canonical": "oklch(0.225 0.02 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 262)",
+          "oklch(0.27 0.012 262)",
+          "oklch(0.39 0.015 262)",
+          "oklch(0.51 0.019 262)",
+          "oklch(0.63 0.018 262)",
+          "oklch(0.75 0.014 262)",
+          "oklch(0.86 0.011 262)",
+          "oklch(0.95 0.008 262)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(0.94 0.012 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 80)",
+          "oklch(0.27 0.007 80)",
+          "oklch(0.39 0.009 80)",
+          "oklch(0.51 0.011 80)",
+          "oklch(0.63 0.011 80)",
+          "oklch(0.75 0.009 80)",
+          "oklch(0.86 0.007 80)",
+          "oklch(0.95 0.005 80)"
+        ]
+      },
+      "ink-soft-dark": {
+        "role": "neutral",
+        "displayName": "Soft Ink (dark)",
+        "canonical": "oklch(0.72 0.015 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 80)",
+          "oklch(0.27 0.009 80)",
+          "oklch(0.39 0.012 80)",
+          "oklch(0.51 0.014 80)",
+          "oklch(0.63 0.013 80)",
+          "oklch(0.75 0.011 80)",
+          "oklch(0.86 0.008 80)",
+          "oklch(0.95 0.006 80)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "oklch(0.94 0.012 80 / 0.14)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 80)",
+          "oklch(0.27 0.007 80)",
+          "oklch(0.39 0.009 80)",
+          "oklch(0.51 0.011 80)",
+          "oklch(0.63 0.011 80)",
+          "oklch(0.75 0.009 80)",
+          "oklch(0.86 0.007 80)",
+          "oklch(0.95 0.005 80)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Vermilion (dark)",
+        "canonical": "oklch(0.68 0.17 38)",
+        "tonalRamp": [
+          "oklch(0.15 0.071 38)",
+          "oklch(0.27 0.101 38)",
+          "oklch(0.39 0.13 38)",
+          "oklch(0.51 0.16 38)",
+          "oklch(0.63 0.15 38)",
+          "oklch(0.75 0.121 38)",
+          "oklch(0.86 0.093 38)",
+          "oklch(0.95 0.071 38)"
+        ]
+      },
+      "accent-ink-dark": {
+        "role": "primary",
+        "displayName": "Vermilion Ink (dark)",
+        "canonical": "oklch(0.19 0.018 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 262)",
+          "oklch(0.27 0.011 262)",
+          "oklch(0.39 0.014 262)",
+          "oklch(0.51 0.017 262)",
+          "oklch(0.63 0.016 262)",
+          "oklch(0.75 0.013 262)",
+          "oklch(0.86 0.01 262)",
+          "oklch(0.95 0.008 262)"
+        ]
+      },
+      "sand-dark": {
+        "role": "secondary",
+        "displayName": "Sand (dark)",
+        "canonical": "oklch(0.4 0.04 60)",
+        "tonalRamp": [
+          "oklch(0.15 0.017 60)",
+          "oklch(0.27 0.024 60)",
+          "oklch(0.39 0.031 60)",
+          "oklch(0.51 0.038 60)",
+          "oklch(0.63 0.035 60)",
+          "oklch(0.75 0.028 60)",
+          "oklch(0.86 0.022 60)",
+          "oklch(0.95 0.017 60)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Condensed Display",
+        "purpose": "Section titles, hero name (27vw mobile, 14.5vw desktop, max 13.5rem), contact title, domain card titles. Uppercase."
+      },
+      "headline": {
+        "displayName": "Condensed Headline",
+        "purpose": "Employer, school and featured project names. Uppercase."
+      },
+      "serif-accent": {
+        "displayName": "Italic Serif",
+        "purpose": "Numerals, periods, counters, standfirsts, asides, the contact email."
+      },
+      "title": {
+        "displayName": "Grotesk Title",
+        "purpose": "Compact project list titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, 44-70ch."
+      },
+      "label": {
+        "displayName": "Tracked Label",
+        "purpose": "Uppercase field names placed under or beside headings; never above as a kicker."
+      },
+      "signature": {
+        "displayName": "Signature",
+        "purpose": "The first name as a decorative signature in the hero and contact close."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The hero entrance curve."
+      },
+      {
+        "name": "rise",
+        "value": "translateY(105%) to 0, 1.1s, second line +0.12s",
+        "purpose": "Each hero name line rises out of its mask."
+      },
+      {
+        "name": "arch-open",
+        "value": "clip-path inset(100% 0 0 0 round 999px 999px 0 0) to none, 1.4s, 0.35s delay",
+        "purpose": "The portrait arch opens from the bottom."
+      },
+      {
+        "name": "fade-up",
+        "value": "opacity 0 and translateY(1rem) to rest, 0.9s, 0.55s delay",
+        "purpose": "Hero copy arrives after the name."
+      },
+      {
+        "name": "state",
+        "value": "color/background 200ms; nav underline scale 300ms; header name swap 500ms",
+        "purpose": "Hover and state transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ],
+    "darkMode": "Class-based (.dark) via next-themes; every *-dark colour token replaces its light counterpart."
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The page's primary action (Download CV): vermilion, fully round, turns to ink on hover.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/></svg>Download CV</a>",
+      "css": ".ds-btn{display:inline-flex;min-height:48px;align-items:center;gap:10px;border-radius:9999px;padding:0 24px;font-family:var(--font-text),system-ui,sans-serif;font-size:0.9375rem;font-weight:600;transition:background-color .2s,color .2s,border-color .2s;cursor:pointer;text-decoration:none}.ds-btn-primary{background:var(--accent);color:var(--accent-ink);border:0}.ds-btn-primary:hover{background:var(--ink);color:var(--paper)}.ds-btn-primary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined secondary action (Contact me, Show more).",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Contact me</a>",
+      "css": ".ds-btn{display:inline-flex;min-height:48px;align-items:center;gap:10px;border-radius:9999px;padding:0 24px;font-family:var(--font-text),system-ui,sans-serif;font-size:0.9375rem;font-weight:600;transition:background-color .2s,color .2s,border-color .2s;cursor:pointer;text-decoration:none}.ds-btn-secondary{background:transparent;color:var(--ink);border:1px solid color-mix(in oklch,var(--ink) 40%,transparent)}.ds-btn-secondary:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Tech Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Technology tag on projects and experience.",
+      "html": "<ul class=\"ds-pills\"><li class=\"ds-pill\">Python</li><li class=\"ds-pill\">Kubernetes</li><li class=\"ds-pill\">Next.js</li></ul>",
+      "css": ".ds-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.ds-pill{display:inline-flex;align-items:center;border-radius:9999px;border:1px solid var(--rule);background:var(--paper-2);color:var(--ink);padding:4px 12px;font-family:var(--font-text),system-ui,sans-serif;font-size:0.8125rem;font-weight:500}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Project category filter with an italic serif count; active fills with ink.",
+      "html": "<div class=\"ds-filters\" role=\"group\"><button class=\"ds-chip\" aria-pressed=\"true\">All <span>15</span></button><button class=\"ds-chip\" aria-pressed=\"false\">AI &amp; Data <span>6</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Web <span>5</span></button></div>",
+      "css": ".ds-filters{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{display:inline-flex;min-height:44px;align-items:center;gap:8px;border-radius:9999px;border:1px solid var(--rule);background:transparent;color:var(--ink-soft);padding:0 16px;font-family:var(--font-text),system-ui,sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}.ds-chip span{font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:1rem;opacity:.7}.ds-chip:hover{border-color:var(--ink);color:var(--ink)}.ds-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}.ds-chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Uppercase tracked links; the current section gets a vermilion underline that scales in from the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"location\">Projects</a><a href=\"#\">Experience</a><a href=\"#\">Skills</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:32px}.ds-nav a{position:relative;padding:8px 0;color:var(--ink-soft);text-decoration:none;font-family:var(--font-text),system-ui,sans-serif;font-size:0.8125rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;transition:color .2s}.ds-nav a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}.ds-nav a:hover,.ds-nav a[aria-current]{color:var(--ink)}.ds-nav a[aria-current]::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "button",
+      "refersTo": null,
+      "description": "Vermilion-outlined FR/EN pair; active language fills vermilion.",
+      "html": "<div class=\"ds-lang\" role=\"group\"><button aria-pressed=\"true\">fr</button><button aria-pressed=\"false\">en</button></div>",
+      "css": ".ds-lang{display:inline-flex;border:1px solid var(--accent);border-radius:9999px;padding:2px}.ds-lang button{min-height:36px;min-width:44px;border:0;border-radius:9999px;padding:0 12px;background:transparent;color:var(--accent);font-family:var(--font-text),system-ui,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .2s}.ds-lang button:hover{background:color-mix(in oklch,var(--accent) 10%,transparent)}.ds-lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}.ds-lang button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Section Title",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Condensed display title with a hairline run to the margin and an optional serif-italic standfirst.",
+      "html": "<div class=\"ds-st\"><div class=\"ds-st-row\"><h2>What I build</h2><span></span></div><p>Backend, distributed systems and applied AI.</p></div>",
+      "css": ".ds-st-row{display:flex;align-items:flex-end;gap:24px}.ds-st h2{margin:0;font-family:var(--font-condensed),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;font-size:clamp(3.25rem,9vw,8rem);color:var(--ink)}.ds-st-row span{flex:1;height:1px;margin-bottom:.9em;background:var(--rule)}.ds-st p{margin:24px 0 0;max-width:40ch;font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.375;color:var(--ink)}"
+    },
+    {
+      "name": "Domain Card",
+      "kind": "card",
+      "refersTo": "domain-card",
+      "description": "Sticky stacking card; four rotating fields (light leaf, vermilion, ink, sand). Shown here on vermilion.",
+      "html": "<article class=\"ds-domain\"><p class=\"ds-domain-n\"><span>02</span> / 04</p><h3>Applied AI</h3><p class=\"ds-domain-body\">LLM integration, neuroevolution and operations research.</p><ul><li>LLM</li><li>PyTorch</li></ul></article>",
+      "css": ".ds-domain{border-radius:2rem;padding:48px;background:var(--accent);color:var(--accent-ink);border-top:1px solid color-mix(in oklch,var(--ink) 15%,transparent);display:flex;flex-direction:column;gap:24px}.ds-domain-n{margin:0;font-family:var(--font-serif-face),Georgia,serif;font-size:1.5rem;opacity:.8}.ds-domain-n span{font-size:3rem;font-style:italic}.ds-domain h3{margin:0;font-family:var(--font-condensed),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(3rem,8.5vw,7.5rem)}.ds-domain-body{margin:0;font-family:var(--font-text),system-ui,sans-serif;font-size:1.125rem;line-height:1.625}.ds-domain ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.ds-domain li{border:1px solid color-mix(in oklch,var(--accent-ink) 40%,transparent);border-radius:9999px;padding:4px 12px;font-family:var(--font-text),system-ui,sans-serif;font-size:.8125rem;font-weight:500}"
+    },
+    {
+      "name": "Side Rail",
+      "kind": "nav",
+      "refersTo": "side-rail",
+      "description": "Fixed desktop spine: serif monogram, vertical focus line, vermilion location block.",
+      "html": "<aside class=\"ds-rail\"><span class=\"ds-rail-m\">jg</span><p>Backend · AI · DevOps</p><div><p>Lyon · AMA</p></div></aside>",
+      "css": ".ds-rail{display:flex;flex-direction:column;width:56px;height:420px;background:var(--paper-2);border-right:1px solid var(--rule)}.ds-rail-m{display:flex;height:64px;align-items:center;justify-content:center;font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--accent)}.ds-rail p{margin:24px auto 0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-text),system-ui,sans-serif;font-size:.6875rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}.ds-rail div{margin-top:auto;height:42%;display:flex;align-items:center;justify-content:center;background:var(--accent)}.ds-rail div p{margin:0;color:var(--accent-ink)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Magazine Profile",
+    "overview": "The site reads as a long-form magazine feature about one engineer. A warm paper ground carries navy-black ink, and one vermilion does all the shouting: the giant two-line name, the section rules, the domain cards and the drenched contact close. Type is the main material. A condensed black display face is set uppercase and enormous, an italic serif handles numerals, dates and asides, a plain grotesk carries the reading text, and a handwritten signature signs the page twice.\n\nDensity is low and the rhythm is editorial. Each section opens on a huge condensed title with a hairline running to the margin, and content sits on a 12-column grid inside a wide frame. Depth comes from color fields and hairlines, not from shadows. Motion is limited to one orchestrated hero entrance, sticky stacking domain cards, and color transitions on hover.\n\nThis world replaced an earlier \"standards manual\" system of numbered specification sheets, which the user rejected as too simplistic. Nothing from that system carries over.",
+    "keyCharacteristics": [
+      "Warm paper, navy-black ink, a single vermilion; sand as the only quiet secondary tint.",
+      "Condensed black uppercase display at magazine scale (hero name about 14.5vw).",
+      "Italic serif for numerals, dates, standfirsts and asides.",
+      "Fully rounded pills and actions; 2rem rounded cards; a full arch for the portrait.",
+      "Hairline rules and solid color fields in place of shadows.",
+      "Full parity across FR/EN and light/dark."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Vermilion is the only saturated colour on the page. Sand is a tint, never a second accent; do not add a blue, green or gradient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Hover Rule",
+        "body": "Every action turns to an ink fill with paper text on hover, whatever its resting colour. Inside the vermilion contact close, the outline actions instead fill with vermilion ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Shout Rule",
+        "body": "Headings are condensed, black, uppercase and tight (line-height 0.86). Do not set headings in the serif or the grotesk, except the compact project list titles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Serif Numeral Rule",
+        "body": "Numbers that tell time or order (years, periods, counters, counts) are set in the italic serif, not the grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Below Rule",
+        "body": "The uppercase tracked label names a field and sits under or beside its heading. It is never placed above a heading as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Frame Rule",
+        "body": "Every section uses the frame recipe. Full-bleed colour (the skills band, the contact close) sits outside the frame and puts the frame inside it.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Shadow Rule",
+        "body": "Cards, pills, actions and rows carry no box shadow. Separation is a hairline, a stronger ink rule, or a change of field.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Round-Or-Ruled Rule",
+        "body": "An element is either fully round (pill, action, dot), a 2rem card, or an open row defined by a rule. No small radii in between.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** keep vermilion as the only strong colour, and set the biggest type in it.",
+      "**Do** open every section with the condensed display title and its hairline run to the margin.",
+      "**Do** set years, periods, counters and counts in the italic serif.",
+      "**Do** use the shared frame (max 88rem; 20/32/56px side padding) for every section.",
+      "**Do** separate content with hairlines, ink rules or colour fields.",
+      "**Do** turn actions to an ink fill with paper text on hover, and keep the 2px vermilion focus outline.",
+      "**Do** keep FR/EN and light/dark in parity; every colour comes from the eight tokens in both themes."
+    ],
+    "donts": [
+      "**Don't** put box shadows on cards, pills, actions or rows.",
+      "**Don't** add a second accent colour or gradients, and don't let the dark theme slide into the generic developer-portfolio look (neon, glows, terminal styling); it stays navy paper with the same vermilion.",
+      "**Don't** place an uppercase label above a heading as a kicker.",
+      "**Don't** use radii other than fully round or 2rem.",
+      "**Don't** depend on project screenshots; they do not exist.",
+      "**Don't** invent metrics, testimonials or logos to fill space."
+    ]
+  }
+}

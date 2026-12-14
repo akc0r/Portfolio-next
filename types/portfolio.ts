@@ -5,9 +5,6 @@ export type Language = "fr" | "en"
 /** A piece of copy available in every supported language. */
 export type Localized = Record<Language, string>
 
-/** The three brand hues a component can be tinted with (see globals.css). */
-export type AccentKey = "primary" | "accent" | "tertiary"
-
 export interface ContactLink {
   label: string
   href: string
@@ -25,12 +22,8 @@ export interface Personal {
   cvUrl: string
   location: string
   contacts: ContactLink[]
-}
-
-export interface Stat {
-  value: string
-  label: Localized
-  detail: Localized
+  /** Optional portrait under `public/`; the hero shows a monogram until it exists. */
+  portrait?: string
 }
 
 export interface Interest {
@@ -38,6 +31,13 @@ export interface Interest {
   detail: Localized
   /** Key into `interestIcons` (lib/icons.ts). */
   icon: string
+}
+
+/** A field of work, backed by real experience or projects. */
+export interface Domain {
+  title: Localized
+  detail: Localized
+  tags: string[]
 }
 
 export interface Skill {

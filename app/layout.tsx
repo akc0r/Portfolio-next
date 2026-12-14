@@ -1,13 +1,37 @@
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google"
+import {
+  Big_Shoulders,
+  Hanken_Grotesk,
+  Herr_Von_Muellerhoff,
+  Instrument_Serif,
+} from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Providers } from "@/components/providers"
 import "./globals.css"
 
-// Exposed as CSS variables and wired to Tailwind's font-sans / font-mono in globals.css.
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk" })
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" })
+// Four voices: condensed display, serif numerals and accents, text, signature.
+const condensed = Big_Shoulders({
+  subsets: ["latin"],
+  weight: ["800", "900"],
+  variable: "--font-condensed",
+  // Next has no metric overrides for this family: skip the generated fallback
+  // (and its warning) and fall back to a narrow system face instead.
+  adjustFontFallback: false,
+  fallback: ["Arial Narrow", "sans-serif"],
+})
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif-face",
+})
+const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text" })
+const signature = Herr_Von_Muellerhoff({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-signature",
+})
 
 const title = "Julien Glin — Ingénieur Logiciel & IA"
 
@@ -44,8 +68,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9fd" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0a16" },
+    { media: "(prefers-color-scheme: light)", color: "#f3ede3" },
+    { media: "(prefers-color-scheme: dark)", color: "#171b26" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -56,10 +80,10 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     // suppressHydrationWarning: next-themes sets the theme class before hydration.
     <html
       lang="fr"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${condensed.variable} ${serif.variable} ${text.variable} ${signature.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-background font-sans text-foreground antialiased">
+      <body className="bg-paper font-sans text-ink antialiased">
         <Providers>{children}</Providers>
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>

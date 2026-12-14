@@ -42,40 +42,5 @@
         "en": "DevOps"
       }
     ]
-  },
-  "stats": [
-    {
-      "value": "5+",
-      "label": {
-        "fr": "Années",
-        "en": "Years"
-      },
-      "detail": {
-        "fr": "de formation intensive",
-        "en": "of intensive training"
-      }
-    },
-    {
-      "value": "15+",
-      "label": {
-        "fr": "Projets",
-        "en": "Projects"
-      },
-      "detail": {
-        "fr": "déployés en production",
-        "en": "deployed to production"
-      }
-    },
-    {
-      "value": "20+",
-      "label": {
-        "fr": "Technologies",
-        "en": "Technologies"
-      },
-      "detail": {
-        "fr": "maîtrisées",
-        "en": "mastered"
-      }
-    }
-  ]
+  }
 }

@@ -1,13 +1,26 @@
 {
   "experiences": [
     {
+      "sortDate": "2026-10",
+      "title": {
+        "fr": "Ingenieur logiciel et IA",
+        "en": "Software & AI Engineer"
+      },
+      "company": "Elipce Solutions",
+      "period": "Octobre 2026 — Présent",
+      "location": "Valence, France",
+      "bullets": [
+      ],
+      "stack": ["Python", "PyTorch"]
+    },
+    {
       "sortDate": "2026-02",
       "title": {
         "fr": "Développeur Consultant",
         "en": "Consultant Developer"
       },
       "company": "AMA European Consulting",
-      "period": "Février 2026 — Présent",
+      "period": "Février 2026 — Aout 2026",
       "location": "Bruxelles, Belgique",
       "bullets": [
         {
@@ -31,7 +44,7 @@
         "fr": "Stagiaire Développeur Full-stack",
         "en": "Full-stack developer intern"
       },
-      "company": "Elipce",
+      "company": "Elipce Solutions",
       "period": "Septembre 2024 — Janvier 2025",
       "location": "Valence, France",
       "bullets": [

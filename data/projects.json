@@ -334,5 +334,6 @@
         "en": "Inventory and sales management tool for the automotive sector."
       }
     }
-  ]
+  ],
+  "featured": ["NeuroRacer", "TinyInsta", "LogixPack", "market-prediction"]
 }

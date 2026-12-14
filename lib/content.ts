@@ -13,6 +13,7 @@ import personalJson from "@/data/personal.json"
 import projectsJson from "@/data/projects.json"
 import skillsJson from "@/data/skills.json"
 import type {
+  Domain,
   Education,
   Experience,
   Interest,
@@ -20,7 +21,6 @@ import type {
   Personal,
   Project,
   SkillCategory,
-  Stat,
 } from "@/types/portfolio"
 
 /** Most recent first. `sortDate` strings are ISO-like, so they sort lexically. */
@@ -29,10 +29,10 @@ function byMostRecent<T extends { sortDate: string }>(items: T[]): T[] {
 }
 
 export const personal: Personal = personalJson.personal
-export const stats: Stat[] = personalJson.stats
 
 export const aboutText: Localized = aboutJson.about
 export const interests: Interest[] = aboutJson.interests
+export const domains: Domain[] = aboutJson.domains
 
 export const skillCategories: SkillCategory[] = skillsJson.categories
 
@@ -41,6 +41,13 @@ export const education: Education[] = byMostRecent(educationJson.education)
 
 // JSON widens `category` / `origin` to `string`; the unions are asserted here.
 export const projects = projectsJson.projects as Project[]
+/** Projects given a full spread, in display order. */
+export const featuredProjects: Project[] = projectsJson.featured.map((id) =>
+  projects.find((project) => project.id === id)!,
+)
+export const otherProjects: Project[] = projects.filter(
+  (project) => !projectsJson.featured.includes(project.id),
+)
 
 /** Section names, shared by every navigation surface. */
 export const nav = navigationJson.navigation
