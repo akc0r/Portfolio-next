@@ -31,6 +31,17 @@
     },
     {
       "title": {
+        "fr": "Ski",
+        "en": "Skiing"
+      },
+      "detail": {
+        "fr": "Amateur de ski",
+        "en": "Keen skier"
+      },
+      "icon": "mountain"
+    },
+    {
+      "title": {
         "fr": "Sport Automobile",
         "en": "Motorsport"
       },
