@@ -15,7 +15,7 @@ export function Education() {
       aria-labelledby="education-title"
       className={cn(frame, "py-20 sm:py-28")}
     >
-      <SectionTitle id="education" />
+      <SectionTitle id="education" titleStyle="serif" />
 
       <ol className="grid gap-10 lg:grid-cols-2">
         {education.map((entry) => (

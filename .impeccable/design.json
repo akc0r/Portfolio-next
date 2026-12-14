@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T13:02:16+00:00",
+  "generatedAt": "2026-12-14T18:00:00+00:00",
   "title": "Design System: Julien Glin Portfolio",
   "extensions": {
     "colorMeta": {
@@ -248,15 +248,23 @@
     "typographyMeta": {
       "display": {
         "displayName": "Condensed Display",
-        "purpose": "Section titles, hero name (27vw mobile, 14.5vw desktop, max 13.5rem), contact title, domain card titles. Uppercase."
+        "purpose": "Default section titles in ink (What I build, Projects, Skills), hero name (27vw mobile, 14.5vw desktop, max 13.5rem), contact title, domain card titles. Uppercase."
       },
       "headline": {
         "displayName": "Condensed Headline",
         "purpose": "Employer, school and featured project names. Uppercase."
       },
+      "display-accent": {
+        "displayName": "Condensed Display, Vermilion",
+        "purpose": "The louder section-title act (Experience): larger, in vermilion. Uppercase."
+      },
+      "serif-title": {
+        "displayName": "Serif Title",
+        "purpose": "The quiet section-title act (Background / Parcours): Instrument Serif italic, mixed case."
+      },
       "serif-accent": {
         "displayName": "Italic Serif",
-        "purpose": "Numerals, periods, counters, standfirsts, asides, the contact email."
+        "purpose": "Numerals, periods, counters (incl. the domain index counter and the rail's section number), standfirsts, the portrait caption, asides, the contact email."
       },
       "title": {
         "displayName": "Grotesk Title",
@@ -280,7 +288,7 @@
       {
         "name": "ease-out-expo",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The hero entrance curve."
+        "purpose": "The hero entrance curve; also drives the domain index progress bars and the running-head fade."
       },
       {
         "name": "rise",
@@ -299,8 +307,13 @@
       },
       {
         "name": "state",
-        "value": "color/background 200ms; nav underline scale 300ms; header name swap 500ms",
+        "value": "color/background 200ms; nav underline scale 300ms; header name swap 500ms; domain index bar scale-x 500ms expo-out",
         "purpose": "Hover and state transitions."
+      },
+      {
+        "name": "folio",
+        "value": "opacity 0 to 1, 0.5s, expo-out; replays on each section change",
+        "purpose": "The side rail's running head fades in when the section being read changes."
       }
     ],
     "breakpoints": [
@@ -317,7 +330,7 @@
         "value": "1536px"
       }
     ],
-    "darkMode": "Class-based (.dark) via next-themes; every *-dark colour token replaces its light counterpart."
+    "darkMode": "Class-based (.dark) via next-themes; every *-dark colour token replaces its light counterpart. The browser themeColor is the exact sRGB of paper (#f6efe4 light, #0f141c dark) and must be updated with it."
   },
   "components": [
     {
@@ -335,6 +348,14 @@
       "description": "Outlined secondary action (Contact me, Show more).",
       "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">Contact me</a>",
       "css": ".ds-btn{display:inline-flex;min-height:48px;align-items:center;gap:10px;border-radius:9999px;padding:0 24px;font-family:var(--font-text),system-ui,sans-serif;font-size:0.9375rem;font-weight:600;transition:background-color .2s,color .2s,border-color .2s;cursor:pointer;text-decoration:none}.ds-btn-secondary{background:transparent;color:var(--ink);border:1px solid color-mix(in oklch,var(--ink) 40%,transparent)}.ds-btn-secondary:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.ds-btn-secondary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}"
+    },
+    {
+      "name": "Actions on Vermilion",
+      "kind": "button",
+      "refersTo": "button-on-accent",
+      "description": "The contact close's action row: inverted primary (to ink on hover) and vermilion-ink outlines (fill with vermilion ink on hover).",
+      "html": "<div class=\"ds-close\"><a class=\"ds-btn ds-btn-on\" href=\"#\">Download CV</a><a class=\"ds-btn ds-btn-on-outline\" href=\"#\">GitHub<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div>",
+      "css": ".ds-btn{display:inline-flex;min-height:48px;align-items:center;gap:10px;border-radius:9999px;padding:0 24px;font-family:var(--font-text),system-ui,sans-serif;font-size:0.9375rem;font-weight:600;transition:background-color .2s,color .2s,border-color .2s;cursor:pointer;text-decoration:none}.ds-close{display:flex;flex-wrap:wrap;gap:12px;padding:32px;background:var(--accent);color:var(--accent-ink)}.ds-btn-on{background:var(--accent-ink);color:var(--accent);border:0}.ds-btn-on:hover{background:var(--ink);color:var(--paper)}.ds-btn-on-outline{background:transparent;color:var(--accent-ink);border:1px solid color-mix(in oklch,var(--accent-ink) 50%,transparent)}.ds-btn-on-outline:hover{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}.ds-btn-on:focus-visible,.ds-btn-on-outline:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}"
     },
     {
       "name": "Tech Pill",
@@ -372,9 +393,9 @@
       "name": "Section Title",
       "kind": "custom",
       "refersTo": null,
-      "description": "Condensed display title with a hairline run to the margin and an optional serif-italic standfirst.",
-      "html": "<div class=\"ds-st\"><div class=\"ds-st-row\"><h2>What I build</h2><span></span></div><p>Backend, distributed systems and applied AI.</p></div>",
-      "css": ".ds-st-row{display:flex;align-items:flex-end;gap:24px}.ds-st h2{margin:0;font-family:var(--font-condensed),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;font-size:clamp(3.25rem,9vw,8rem);color:var(--ink)}.ds-st-row span{flex:1;height:1px;margin-bottom:.9em;background:var(--rule)}.ds-st p{margin:24px 0 0;max-width:40ch;font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.375;color:var(--ink)}"
+      "description": "Section title in one of three acts (condensed ink, condensed vermilion, serif italic) with a hairline run to the margin and an optional serif-italic standfirst.",
+      "html": "<div class=\"ds-st\"><div class=\"ds-st-row\"><h2>What I build</h2><span></span></div><p>Backend, distributed systems and applied AI.</p></div><div class=\"ds-st ds-st-accent\"><div class=\"ds-st-row\"><h2>Experience</h2><span></span></div></div><div class=\"ds-st ds-st-serif\"><div class=\"ds-st-row\"><h2>Background</h2><span></span></div></div>",
+      "css": ".ds-st{margin-bottom:48px}.ds-st-row{display:flex;align-items:flex-end;gap:24px}.ds-st h2{margin:0;font-family:var(--font-condensed),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;font-size:clamp(3.25rem,9vw,8rem);color:var(--ink)}.ds-st-accent h2{font-size:clamp(3.75rem,11vw,10rem);color:var(--accent)}.ds-st-serif h2{font-family:var(--font-serif-face),Georgia,serif;font-weight:400;font-style:italic;text-transform:none;line-height:.95;letter-spacing:-.02em;font-size:clamp(3.25rem,8vw,7rem)}.ds-st-row span{flex:1;height:1px;margin-bottom:.9em;background:var(--rule)}.ds-st p{margin:24px 0 0;max-width:40ch;font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:clamp(1.5rem,2.6vw,2.25rem);line-height:1.375;color:var(--ink)}"
     },
     {
       "name": "Domain Card",
@@ -382,24 +403,33 @@
       "refersTo": "domain-card",
       "description": "Sticky stacking card; four rotating fields (light leaf, vermilion, ink, sand). Shown here on vermilion.",
       "html": "<article class=\"ds-domain\"><p class=\"ds-domain-n\"><span>02</span> / 04</p><h3>Applied AI</h3><p class=\"ds-domain-body\">LLM integration, neuroevolution and operations research.</p><ul><li>LLM</li><li>PyTorch</li></ul></article>",
-      "css": ".ds-domain{border-radius:2rem;padding:48px;background:var(--accent);color:var(--accent-ink);border-top:1px solid color-mix(in oklch,var(--ink) 15%,transparent);display:flex;flex-direction:column;gap:24px}.ds-domain-n{margin:0;font-family:var(--font-serif-face),Georgia,serif;font-size:1.5rem;opacity:.8}.ds-domain-n span{font-size:3rem;font-style:italic}.ds-domain h3{margin:0;font-family:var(--font-condensed),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(3rem,8.5vw,7.5rem)}.ds-domain-body{margin:0;font-family:var(--font-text),system-ui,sans-serif;font-size:1.125rem;line-height:1.625}.ds-domain ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.ds-domain li{border:1px solid color-mix(in oklch,var(--accent-ink) 40%,transparent);border-radius:9999px;padding:4px 12px;font-family:var(--font-text),system-ui,sans-serif;font-size:.8125rem;font-weight:500}"
+      "css": ".ds-domain{border-radius:2rem;padding:48px;background:var(--accent);color:var(--accent-ink);border-top:1px solid color-mix(in oklch,var(--ink) 15%,transparent);display:flex;flex-direction:column;gap:24px}.ds-domain-n{margin:0;font-family:var(--font-serif-face),Georgia,serif;font-size:1.5rem;opacity:.8}.ds-domain-n span{font-size:3rem;font-style:italic}.ds-domain h3{margin:0;font-family:var(--font-condensed),'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(3rem,7vw,6.5rem)}.ds-domain-body{margin:0;font-family:var(--font-text),system-ui,sans-serif;font-size:1.125rem;line-height:1.625}.ds-domain ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}.ds-domain li{border:1px solid color-mix(in oklch,var(--accent-ink) 40%,transparent);border-radius:9999px;padding:4px 12px;font-family:var(--font-text),system-ui,sans-serif;font-size:.8125rem;font-weight:500}"
+    },
+    {
+      "name": "Domain Index",
+      "kind": "nav",
+      "refersTo": "domain-index-bar",
+      "description": "Sticky index beside the stacking domain cards: big vermilion serif counter, domain links over 2px progress tracks that fill in vermilion up to the card on top.",
+      "html": "<nav class=\"ds-dix\"><p><span>02</span> / 04</p><ol><li><a href=\"#\">Backend<i><b class=\"on\"></b></i></a></li><li><a href=\"#\" aria-current=\"step\">Applied AI<i><b class=\"on\"></b></i></a></li><li><a href=\"#\">DevOps<i><b></b></i></a></li><li><a href=\"#\">Web<i><b></b></i></a></li></ol></nav>",
+      "css": ".ds-dix{width:240px}.ds-dix p{margin:0;font-family:var(--font-serif-face),Georgia,serif;font-size:1.5rem;color:var(--ink-soft)}.ds-dix p span{font-size:4.5rem;font-style:italic;color:var(--accent)}.ds-dix ol{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:16px}.ds-dix a{display:block;font-family:var(--font-text),system-ui,sans-serif;font-size:.875rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;transition:color .2s}.ds-dix a:hover,.ds-dix a[aria-current]{color:var(--ink)}.ds-dix a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.ds-dix i{display:block;margin-top:8px;height:2px;overflow:hidden;background:var(--rule)}.ds-dix b{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(0.16,1,0.3,1)}.ds-dix b.on{transform:scaleX(1)}"
     },
     {
       "name": "Side Rail",
       "kind": "nav",
       "refersTo": "side-rail",
-      "description": "Fixed desktop spine: serif monogram, vertical focus line, vermilion location block.",
-      "html": "<aside class=\"ds-rail\"><span class=\"ds-rail-m\">jg</span><p>Backend · AI · DevOps</p><div><p>Lyon · AMA</p></div></aside>",
-      "css": ".ds-rail{display:flex;flex-direction:column;width:56px;height:420px;background:var(--paper-2);border-right:1px solid var(--rule)}.ds-rail-m{display:flex;height:64px;align-items:center;justify-content:center;font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--accent)}.ds-rail p{margin:24px auto 0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-text),system-ui,sans-serif;font-size:.6875rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}.ds-rail div{margin-top:auto;height:42%;display:flex;align-items:center;justify-content:center;background:var(--accent)}.ds-rail div p{margin:0;color:var(--accent-ink)}"
+      "description": "Fixed desktop spine: serif monogram, a vertical running head (focus line in the hero, then 'NN · Section'), vermilion location block.",
+      "html": "<aside class=\"ds-rail\"><span class=\"ds-rail-m\">jg</span><p class=\"ds-rail-head\"><em>03</em>  ·  Experience</p><div><p>Lyon · AMA</p></div></aside>",
+      "css": ".ds-rail{display:flex;flex-direction:column;width:56px;height:420px;background:var(--paper-2);border-right:1px solid var(--rule)}.ds-rail-m{display:flex;height:64px;align-items:center;justify-content:center;font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--accent)}.ds-rail p{margin:24px auto 0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--font-text),system-ui,sans-serif;font-size:.6875rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}.ds-rail div{margin-top:auto;height:42%;display:flex;align-items:center;justify-content:center;background:var(--accent)}.ds-rail div p{margin:0;color:var(--accent-ink)}.ds-rail-head em{font-family:var(--font-serif-face),Georgia,serif;font-style:italic;font-size:.875rem;letter-spacing:normal;text-transform:none;color:var(--accent)}.ds-rail-head{animation:ds-folio .5s cubic-bezier(0.16,1,0.3,1) both}@keyframes ds-folio{from{opacity:0}}@media (prefers-reduced-motion:reduce){.ds-rail-head{animation:none}}"
     }
   ],
   "narrative": {
     "northStar": "The Magazine Profile",
-    "overview": "The site reads as a long-form magazine feature about one engineer. A warm paper ground carries navy-black ink, and one vermilion does all the shouting: the giant two-line name, the section rules, the domain cards and the drenched contact close. Type is the main material. A condensed black display face is set uppercase and enormous, an italic serif handles numerals, dates and asides, a plain grotesk carries the reading text, and a handwritten signature signs the page twice.\n\nDensity is low and the rhythm is editorial. Each section opens on a huge condensed title with a hairline running to the margin, and content sits on a 12-column grid inside a wide frame. Depth comes from color fields and hairlines, not from shadows. Motion is limited to one orchestrated hero entrance, sticky stacking domain cards, and color transitions on hover.\n\nThis world replaced an earlier \"standards manual\" system of numbered specification sheets, which the user rejected as too simplistic. Nothing from that system carries over.",
+    "overview": "The site reads as a long-form magazine feature about one engineer. A warm paper ground carries navy-black ink, and one vermilion does all the shouting: the giant two-line name, the section rules, the domain cards and the drenched contact close. Type is the main material. A condensed black display face is set uppercase and enormous, an italic serif handles numerals, dates and asides, a plain grotesk carries the reading text, and a handwritten signature signs the page twice.\n\nDensity is low and the rhythm is editorial. Each section opens on a huge title with a hairline running to the margin, and the title's setting changes from act to act (condensed ink, a larger condensed vermilion, a serif italic) so the scroll reads as a sequence. Content sits on a 12-column grid inside a wide frame. Depth comes from color fields and hairlines, not from shadows. The side rail carries a running head, like a magazine folio, that names the section being read. Motion is limited to one orchestrated hero entrance, sticky stacking domain cards with their progress index, a short fade when the running head changes, and color transitions on hover.\n\nThis world replaced an earlier \"standards manual\" system of numbered specification sheets, which the user rejected as too simplistic. Nothing from that system carries over.",
     "keyCharacteristics": [
       "Warm paper, navy-black ink, a single vermilion; sand as the only quiet secondary tint.",
       "Condensed black uppercase display at magazine scale (hero name about 14.5vw).",
-      "Italic serif for numerals, dates, standfirsts and asides.",
+      "Italic serif for numerals, dates, standfirsts, captions and asides, and for one section title.",
+      "A running head in the side rail: section number and name, the way a magazine folio works.",
       "Fully rounded pills and actions; 2rem rounded cards; a full arch for the portrait.",
       "Hairline rules and solid color fields in place of shadows.",
       "Full parity across FR/EN and light/dark."
@@ -417,7 +447,12 @@
       },
       {
         "name": "The Condensed Shout Rule",
-        "body": "Headings are condensed, black, uppercase and tight (line-height 0.86). Do not set headings in the serif or the grotesk, except the compact project list titles.",
+        "body": "Headings are condensed, black, uppercase and tight (line-height 0.86). Do not set headings in the serif or the grotesk, except the compact project list titles and the serif section-title act.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three Acts Rule",
+        "body": "A section title takes one of three settings: condensed ink (the default), condensed vermilion at a larger size, or serif italic in mixed case. Pick per section so neighbouring sections differ; the hairline run to the margin stays in every case.",
         "section": "typography"
       },
       {
@@ -448,7 +483,7 @@
     ],
     "dos": [
       "**Do** keep vermilion as the only strong colour, and set the biggest type in it.",
-      "**Do** open every section with the condensed display title and its hairline run to the margin.",
+      "**Do** open every section with a display title in one of the three acts (condensed ink, condensed vermilion, serif italic) and its hairline run to the margin.",
       "**Do** set years, periods, counters and counts in the italic serif.",
       "**Do** use the shared frame (max 88rem; 20/32/56px side padding) for every section.",
       "**Do** separate content with hairlines, ink rules or colour fields.",
@@ -457,7 +492,7 @@
     ],
     "donts": [
       "**Don't** put box shadows on cards, pills, actions or rows.",
-      "**Don't** add a second accent colour or gradients, and don't let the dark theme slide into the generic developer-portfolio look (neon, glows, terminal styling); it stays navy paper with the same vermilion.",
+      "**Don't** add a second accent colour or colour gradients (the pinstripe hairline pattern inside the arch is the one sanctioned repeating line), and don't let the dark theme slide into the generic developer-portfolio look (neon, glows, terminal styling); it stays navy paper with the same vermilion.",
       "**Don't** place an uppercase label above a heading as a kicker.",
       "**Don't** use radii other than fully round or 2rem.",
       "**Don't** depend on project screenshots; they do not exist.",

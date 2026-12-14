@@ -4,34 +4,12 @@ import { useEffect, useState } from "react"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useLanguage } from "@/contexts/language-context"
+import { useCurrentSection } from "@/hooks/use-current-section"
 import { useIsClient } from "@/hooks/use-is-client"
 import { personal, ui } from "@/lib/content"
-import { SECTIONS, type SectionId } from "@/lib/sections"
+import { SECTIONS } from "@/lib/sections"
 import { frame } from "@/lib/ui"
 import { cn } from "@/lib/utils"
-
-/** The section currently under the header, so the nav can mark it. */
-function useCurrentSection(): SectionId | null {
-  const [current, setCurrent] = useState<SectionId | null>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setCurrent(entry.target.id as SectionId)
-        }
-      },
-      { rootMargin: "-80px 0px -70% 0px" },
-    )
-    for (const section of SECTIONS) {
-      const element = document.getElementById(section.id)
-      if (element) observer.observe(element)
-    }
-    return () => observer.disconnect()
-  }, [])
-
-  return current
-}
 
 /** True once the hero's giant name has scrolled out of view. */
 function usePastHero(): boolean {

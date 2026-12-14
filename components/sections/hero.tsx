@@ -24,19 +24,30 @@ export function Hero() {
       )}
     >
       <div className="lg:col-span-7">
-        <h1
-          className={cn(
-            display,
-            "text-[27vw] text-accent sm:text-[24vw] lg:text-[14.5vw] 2xl:text-[13.5rem]",
-          )}
-        >
-          <span className="rise-line block overflow-hidden pt-[0.06em]">
-            <span>{firstName}</span>
-          </span>
-          <span className="rise-line block overflow-hidden pt-[0.06em]">
-            <span>{lastNames.join(" ")}</span>
-          </span>
-        </h1>
+        <div className="relative">
+          <h1
+            className={cn(
+              display,
+              "text-[27vw] text-accent sm:text-[24vw] lg:text-[14.5vw] 2xl:text-[13.5rem]",
+            )}
+          >
+            <span className="rise-line block overflow-hidden pt-[0.06em]">
+              <span>{firstName}</span>
+            </span>
+            <span className="rise-line block overflow-hidden pt-[0.06em]">
+              <span>{lastNames.join(" ")}</span>
+            </span>
+          </h1>
+          {/* Phones: a small arch beside the shorter second line, so the person
+            is on the first screen. The full staging takes over from lg. */}
+          <div
+            aria-hidden
+            className="absolute right-[2%] bottom-[0.06em] w-[21%] max-w-40 lg:hidden"
+          >
+            <div className="absolute -top-[18%] -right-[8%] aspect-square w-[80%] rounded-full bg-sand" />
+            <ArchImage sizes="30vw" className="arch-open relative" monogram="text-[13vw]" />
+          </div>
+        </div>
 
         <div className="fade-up">
           <p className="mt-8 flex items-center gap-4 text-sm font-semibold tracking-[0.16em] uppercase">
@@ -82,27 +93,22 @@ function Portrait({ graduation, school }: { graduation: string; school: string }
   const { t } = useLanguage()
 
   return (
-    <div className="relative mx-auto w-full max-w-[30rem] self-end lg:col-span-5 lg:max-w-none">
+    <div className="relative hidden self-end lg:col-span-5 lg:block">
       <div
         aria-hidden
         className="absolute -top-6 right-0 aspect-square w-[62%] rounded-full bg-sand"
       />
-      <div className="arch-open pinstripe relative mt-16 ml-[6%] aspect-[4/5] w-[78%] overflow-hidden rounded-t-full border border-ink/25 bg-paper-2">
-        {personal.portrait ? (
-          <Image
-            src={personal.portrait}
-            alt={personal.name}
-            fill
-            priority
-            sizes="(min-width: 1024px) 34vw, 80vw"
-            className="object-cover object-top"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center font-serif text-[clamp(6rem,14vw,11rem)] text-accent italic">
-            jg
-          </div>
-        )}
-      </div>
+      <figure className="relative mt-16 ml-[6%] w-[78%]">
+        <ArchImage
+          sizes="(min-width: 1024px) 34vw, 80vw"
+          className="arch-open"
+          monogram="text-[clamp(6rem,14vw,11rem)]"
+          priority
+        />
+        <figcaption className="mt-3 font-serif text-base text-ink-soft italic">
+          {personal.name} — {personal.location}
+        </figcaption>
+      </figure>
       <div className="absolute right-[2%] bottom-[16%] flex flex-col items-center gap-2">
         <div className="flex size-24 items-center justify-center rounded-full bg-accent font-serif text-4xl text-accent-ink italic ring-4 ring-paper sm:size-28">
           ’{graduation.slice(2)}
@@ -113,6 +119,49 @@ function Portrait({ graduation, school }: { graduation: string; school: string }
           {t({ fr: "Promo", en: "Class of" })} {graduation}
         </p>
       </div>
+    </div>
+  )
+}
+
+/** The pinstriped arch: the portrait when supplied, a monogram until then. */
+function ArchImage({
+  sizes,
+  className,
+  monogram,
+  priority = false,
+}: {
+  sizes: string
+  className?: string
+  /** Font size of the "jg" monogram shown until a portrait exists. */
+  monogram: string
+  priority?: boolean
+}) {
+  return (
+    <div
+      className={cn(
+        "pinstripe relative aspect-[4/5] w-full overflow-hidden rounded-t-full border border-ink/25 bg-paper-2",
+        className,
+      )}
+    >
+      {personal.portrait ? (
+        <Image
+          src={personal.portrait}
+          alt={personal.name}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="object-cover object-top"
+        />
+      ) : (
+        <div
+          className={cn(
+            "flex h-full items-center justify-center font-serif text-accent italic",
+            monogram,
+          )}
+        >
+          jg
+        </div>
+      )}
     </div>
   )
 }

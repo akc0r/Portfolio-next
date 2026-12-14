@@ -11,6 +11,11 @@ export const actionPrimary = `${action} bg-accent text-accent-ink hover:bg-ink h
 /** Outlined secondary action. */
 export const actionSecondary = `${action} border border-ink/40 text-ink hover:border-ink hover:bg-ink hover:text-paper`
 
+/** Primary action set on a vermilion field (the contact close). */
+export const actionOnAccent = `${action} bg-accent-ink text-accent hover:bg-ink hover:text-paper`
+/** Outlined action set on a vermilion field. */
+export const actionOnAccentOutline = `${action} border border-accent-ink/50 hover:border-accent-ink hover:bg-accent-ink hover:text-accent`
+
 /** Small rounded tag for a technology. */
 export const pill =
   "inline-flex items-center rounded-full border border-rule bg-paper-2 px-3 py-1 text-[0.8125rem] font-medium"

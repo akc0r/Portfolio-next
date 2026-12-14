@@ -115,3 +115,15 @@
 .pinstripe {
   background-image: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 9px);
 }
+
+/* Running head in the side rail: a short fade each time the section changes. */
+@keyframes folio {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-folio {
+    animation: folio 0.5s var(--ease-out-expo) both;
+  }
+}

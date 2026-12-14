@@ -15,7 +15,7 @@ export function Experience() {
       aria-labelledby="experience-title"
       className={cn(frame, "py-20 sm:py-28")}
     >
-      <SectionTitle id="experience" />
+      <SectionTitle id="experience" titleStyle="accent" />
 
       <ol className="relative border-l border-rule pl-8 sm:pl-12 lg:ml-[25%]">
         {experiences.map((job, index) => {

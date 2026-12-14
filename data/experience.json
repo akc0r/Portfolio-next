@@ -3,14 +3,13 @@
     {
       "sortDate": "2026-10",
       "title": {
-        "fr": "Ingenieur logiciel et IA",
+        "fr": "Ingénieur logiciel et IA",
         "en": "Software & AI Engineer"
       },
       "company": "Elipce Solutions",
       "period": "Octobre 2026 — Présent",
       "location": "Valence, France",
-      "bullets": [
-      ],
+      "bullets": [],
       "stack": ["Python", "PyTorch"]
     },
     {

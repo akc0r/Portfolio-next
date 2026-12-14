@@ -3,11 +3,8 @@
 import { ArrowDownToLine, ArrowUpRight } from "lucide-react"
 import { useLanguage } from "@/contexts/language-context"
 import { personal, ui } from "@/lib/content"
-import { display, frame } from "@/lib/ui"
+import { actionOnAccent, actionOnAccentOutline, display, frame } from "@/lib/ui"
 import { cn } from "@/lib/utils"
-
-const outline =
-  "inline-flex min-h-12 items-center gap-2 rounded-full border border-accent-ink/50 px-6 font-semibold transition-colors hover:border-accent-ink hover:bg-accent-ink hover:text-accent"
 
 /** The closing spread, drenched in vermilion. */
 export function Contact() {
@@ -33,11 +30,7 @@ export function Contact() {
               {personal.email}
             </a>
             <div className="mt-12 flex flex-wrap gap-3">
-              <a
-                href={personal.cvUrl}
-                download
-                className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-accent-ink px-6 font-semibold text-accent transition-colors hover:bg-ink hover:text-paper"
-              >
+              <a href={personal.cvUrl} download className={actionOnAccent}>
                 <ArrowDownToLine className="size-5" aria-hidden />
                 {t(ui.downloadCv)}
               </a>
@@ -47,7 +40,7 @@ export function Contact() {
                   href={contact.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={outline}
+                  className={actionOnAccentOutline}
                 >
                   {contact.label}
                   <ArrowUpRight className="size-4" aria-hidden />

@@ -67,9 +67,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
+  // Exact sRGB conversions of --paper (light / dark) in app/globals.css.
+  // themeColor must be a static string, so update these if --paper changes.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3ede3" },
-    { media: "(prefers-color-scheme: dark)", color: "#171b26" },
+    { media: "(prefers-color-scheme: light)", color: "#f6efe4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f141c" },
   ],
   width: "device-width",
   initialScale: 1,
