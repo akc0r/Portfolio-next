@@ -33,6 +33,11 @@ export interface Interest {
   icon: string
 }
 
+export interface SpokenLanguage {
+  name: Localized
+  level: Localized
+}
+
 /** A field of work, backed by real experience or projects. */
 export interface Domain {
   title: Localized

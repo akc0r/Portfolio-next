@@ -2,7 +2,7 @@
 
 import { SectionTitle } from "@/components/section-title"
 import { useLanguage } from "@/contexts/language-context"
-import { education, interests } from "@/lib/content"
+import { education, interests, languages } from "@/lib/content"
 import { display, frame, label } from "@/lib/ui"
 import { cn } from "@/lib/utils"
 
@@ -31,6 +31,22 @@ export function Education() {
       </ol>
 
       <div className="mt-20 grid gap-6 border-t border-rule pt-8 lg:grid-cols-12">
+        <h3 className={cn(label, "lg:col-span-3 lg:pt-3")}>
+          {t({ fr: "Langues", en: "Languages" })}
+        </h3>
+        <dl className="grid gap-6 sm:grid-cols-3 lg:col-span-9">
+          {languages.map((language) => (
+            <div key={language.name.en} className="flex flex-col gap-1">
+              <dt className="font-serif text-[clamp(1.75rem,3.5vw,3rem)] leading-tight">
+                {t(language.name)}
+              </dt>
+              <dd className="text-ink-soft">{t(language.level)}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="mt-12 grid gap-6 border-t border-rule pt-8 lg:grid-cols-12">
         <h3 className={cn(label, "lg:col-span-3 lg:pt-3")}>
           {t({ fr: "Hors du code", en: "Outside work" })}
         </h3>

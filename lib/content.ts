@@ -21,6 +21,7 @@ import type {
   Personal,
   Project,
   SkillCategory,
+  SpokenLanguage,
 } from "@/types/portfolio"
 
 /** Most recent first. `sortDate` strings are ISO-like, so they sort lexically. */
@@ -32,6 +33,7 @@ export const personal: Personal = personalJson.personal
 
 export const aboutText: Localized = aboutJson.about
 export const interests: Interest[] = aboutJson.interests
+export const languages: SpokenLanguage[] = aboutJson.languages
 export const domains: Domain[] = aboutJson.domains
 
 export const skillCategories: SkillCategory[] = skillsJson.categories

@@ -3,6 +3,20 @@
     "fr": "Ingénieur logiciel et IA (EPITA 2026) chez Elipce Solutions, où je conçois des systèmes de vision par ordinateur. À la croisée du logiciel et de l'IA : architectures backend, systèmes distribués et intégration de modèles (vision, LLM, deep learning, optimisation) dans des produits concrets, avec une culture DevOps.",
     "en": "Software & AI engineer (EPITA 2026) at Elipce Solutions, where I design computer vision systems. Working where software meets AI: backend architectures, distributed systems and putting models (vision, LLMs, deep learning, optimisation) to work in real products, with a DevOps mindset."
   },
+  "languages": [
+    {
+      "name": { "fr": "Français", "en": "French" },
+      "level": { "fr": "Langue maternelle", "en": "Native" }
+    },
+    {
+      "name": { "fr": "Anglais", "en": "English" },
+      "level": { "fr": "B2 — TOEIC 805", "en": "B2 — TOEIC 805" }
+    },
+    {
+      "name": { "fr": "Allemand", "en": "German" },
+      "level": { "fr": "A2 — débutant", "en": "A2 — beginner" }
+    }
+  ],
   "interests": [
     {
       "title": {
