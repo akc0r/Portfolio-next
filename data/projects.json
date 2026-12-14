@@ -5,7 +5,6 @@
       "origin": "Personal",
       "category": "AI & Data",
       "stack": ["Next.js 14", "FastAPI", "Python", "Neuroevolution", "AI"],
-      "image": "/NeuroRacer.png",
       "github": "https://github.com/akc0r/NeuroRacer",
       "title": {
         "fr": "NeuroRacer",
@@ -34,7 +33,6 @@
         "Elasticsearch",
         "MinIO"
       ],
-      "image": "/tinyinsta.png",
       "github": "https://github.com/akc0r/TinyInsta",
       "title": {
         "fr": "TinyInsta",
@@ -50,7 +48,6 @@
       "origin": "Personal",
       "category": "AI & Data",
       "stack": ["Python", "OR-Tools", "CP-SAT", "Operations Research", "Logistics"],
-      "image": "/logix-pack.png",
       "github": "https://github.com/akc0r/LogixPack",
       "title": {
         "fr": "LogixPack - Optimisation Logistique",
@@ -66,7 +63,6 @@
       "origin": "University",
       "category": "AI & Data",
       "stack": ["Python", "PyTorch", "Pandas"],
-      "image": "/market-prediction.png",
       "github": "https://github.com/akc0r/Deep-stonks",
       "title": {
         "fr": "Prédictions Boursières Match-AI",
@@ -82,7 +78,6 @@
       "origin": "Personal",
       "category": "Web",
       "stack": ["Next.js 16", "Tailwind", "PostgreSQL", "TypeScript"],
-      "image": "/hardpoint.png",
       "github": "https://github.com/akc0r/Hardpoint",
       "title": {
         "fr": "Hardpoint",
@@ -98,7 +93,6 @@
       "origin": "Personal",
       "category": "Application",
       "stack": ["Nuxt.js", "Tailwind", "Java", "Quarkus"],
-      "image": "/opensettlers.png",
       "github": "https://github.com/akc0r/OpenSettlers",
       "title": {
         "fr": "OpenSettlers",
@@ -114,7 +108,6 @@
       "origin": "University",
       "category": "AI & Data",
       "stack": ["LakeFS", "Dataiku"],
-      "image": "/mlops.png",
       "title": {
         "fr": "Pipeline MLOps Déployé",
         "en": "Deployed MLOps Pipeline"
@@ -129,7 +122,6 @@
       "origin": "Personal",
       "category": "Web",
       "stack": ["Next.js", "Tailwind", "PostgreSQL"],
-      "image": "/budget-saas.png",
       "title": {
         "fr": "SaaS de Gestion de Budget",
         "en": "Budget Management SaaS"
@@ -144,7 +136,6 @@
       "origin": "University",
       "category": "Application",
       "stack": ["Next.js", "Tailwind", "C#", "PostgreSQL"],
-      "image": "/e-ink-display.png",
       "title": {
         "fr": "Système d'Affichage E-Ink",
         "en": "E-Ink Display System"
@@ -159,7 +150,6 @@
       "origin": "University",
       "category": "AI & Data",
       "stack": ["Python", "Queuing Theory", "Linear Programming"],
-      "image": "/operations-research.png",
       "title": {
         "fr": "Optimisation ERO2",
         "en": "ERO2 Optimization"
@@ -174,7 +164,6 @@
       "origin": "University",
       "category": "Web",
       "stack": ["Strategy", "Architecture"],
-      "image": "/consulting.png",
       "title": {
         "fr": "Audit Transformation Digitale",
         "en": "Digital Transformation Audit"
@@ -189,7 +178,6 @@
       "origin": "University",
       "category": "AI & Data",
       "stack": ["Python", "SimPy", "Next.js"],
-      "image": "/leach.png",
       "title": {
         "fr": "Simulation Protocol LEACH",
         "en": "LEACH Protocol Simulation"
@@ -204,7 +192,6 @@
       "origin": "University",
       "category": "Application",
       "stack": ["Java", "Redis", "Kubernetes", "Maven", "MongoDB", "Elasticsearch", "Neo4j"],
-      "image": "/tinyx.png",
       "title": {
         "fr": "TinyX",
         "en": "TinyX"
@@ -219,7 +206,6 @@
       "origin": "University",
       "category": "Application",
       "stack": ["C", "Flex/Bison", "LLVM"],
-      "image": "/images.png",
       "title": {
         "fr": "Compilateur Tiger",
         "en": "Tiger Compiler"
@@ -234,7 +220,6 @@
       "origin": "University",
       "category": "Application",
       "stack": ["C", "Make", "Unit testing"],
-      "image": "/42sh.png",
       "title": {
         "fr": "42sh (Unix Shell)",
         "en": "42sh (Unix Shell)"
@@ -249,7 +234,6 @@
       "origin": "University",
       "category": "AI & Data",
       "stack": ["Python", "Pandas", "Altair"],
-      "image": "/EDA.png",
       "title": {
         "fr": "Analyse de Données F1",
         "en": "F1 Data Analysis"
@@ -264,7 +248,6 @@
       "origin": "University",
       "category": "Application",
       "stack": ["C", "Sockets", "Valgrind"],
-      "image": "/C_Programming_Language.png",
       "title": {
         "fr": "Projets Système C",
         "en": "C System Projects"
@@ -279,7 +262,6 @@
       "origin": "Professional",
       "category": "Web",
       "stack": ["React", "TypeScript", "Node.js", "PostgreSQL"],
-      "image": "/tests.png",
       "title": {
         "fr": "Plateforme de Tests QA",
         "en": "QA Testing Platform"
@@ -294,7 +276,7 @@
       "origin": "Professional",
       "category": "Web",
       "stack": ["PHP", "Symfony", "Bootstrap"],
-      "image": "/homePage.png",
+      "image": "/projects/intranet-ingeuro.png",
       "title": {
         "fr": "Intranet ING'EURO",
         "en": "ING'EURO Intranet"
@@ -309,7 +291,7 @@
       "origin": "Professional",
       "category": "Web",
       "stack": ["Laravel", "MySQL", "Redis"],
-      "image": "/hand.png",
+      "image": "/projects/gghb-performance.png",
       "title": {
         "fr": "GGHB Performance",
         "en": "GGHB Performance"
@@ -324,7 +306,7 @@
       "origin": "Professional",
       "category": "Web",
       "stack": ["Windev", "SQL Server", "Docker"],
-      "image": "/home_page.png",
+      "image": "/projects/ms-motors.png",
       "title": {
         "fr": "Système de Gestion MS Motors",
         "en": "MS Motors Management System"

@@ -12,8 +12,11 @@ Rien ici n'est bloquant : le site est livrable en l'état.
 - [ ] **Détourage du portrait** : détourer la photo avec un vrai masque alpha
       (pas un cercle ni un `clip-path`) pour que le sujet déborde du haut de
       l'arche et se fonde dans les rayures, comme dans la référence.
-- [ ] **Captures des projets** : les images référencées dans `data/projects.json`
-      (`/NeuroRacer.png`, `/tinyinsta.png`, …) n'existent pas dans `public/`.
+- [ ] **Captures des projets** : seuls ING'EURO, GGHB et MS Motors ont une capture
+      (restaurées depuis l'historique git). À faire pour les projets avec une
+      interface, en priorité les projets mis en avant : NeuroRacer, TinyInsta,
+      LogixPack, market-prediction, puis Hardpoint et OpenSettlers. Les projets
+      en ligne de commande (42sh, Tiger, projets C) n'en auront pas.
 - [ ] **Aperçu des projets au survol** : à faire une fois les captures disponibles.
 
 ## Contenu à fournir
