@@ -17,6 +17,15 @@
         },
         {
           "name": ".NET"
+        },
+        {
+          "name": "Express"
+        },
+        {
+          "name": "Quarkus"
+        },
+        {
+          "name": "WebSocket"
         }
       ]
     },
@@ -43,6 +52,18 @@
         },
         {
           "name": "LakeFS"
+        },
+        {
+          "name": "Computer vision"
+        },
+        {
+          "name": "YOLO"
+        },
+        {
+          "name": "scikit-learn"
+        },
+        {
+          "name": "Apache Spark"
         }
       ]
     },
@@ -63,6 +84,9 @@
         },
         {
           "name": "Tailwind CSS"
+        },
+        {
+          "name": "Angular"
         }
       ]
     },
@@ -83,6 +107,15 @@
         },
         {
           "name": "Elasticsearch"
+        },
+        {
+          "name": "Cassandra"
+        },
+        {
+          "name": "Neo4j"
+        },
+        {
+          "name": "Redpanda"
         }
       ]
     },
@@ -109,6 +142,9 @@
         },
         {
           "name": "Git"
+        },
+        {
+          "name": "Claude Code"
         }
       ]
     },
@@ -125,9 +161,6 @@
           "name": "C"
         },
         {
-          "name": "C++"
-        },
-        {
           "name": "C#"
         },
         {
@@ -141,9 +174,6 @@
         },
         {
           "name": "SQL"
-        },
-        {
-          "name": "Rust"
         }
       ]
     }

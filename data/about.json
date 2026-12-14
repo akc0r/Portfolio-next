@@ -1,7 +1,7 @@
 {
   "about": {
-    "fr": "Ingénieur EPITA à la croisée du logiciel et de l'IA : architectures backend, systèmes distribués et intégration de modèles (LLM, deep learning, optimisation) dans des produits concrets, avec une culture DevOps. Orienté vers des rôles Software / AI Engineer dans des environnements techniques exigeants.",
-    "en": "EPITA engineer at the intersection of software and AI: backend architectures, distributed systems and putting models (LLMs, deep learning, optimisation) to work in real products, with a DevOps mindset. Aiming for Software / AI Engineer roles in demanding technical environments."
+    "fr": "Ingénieur logiciel et IA (EPITA 2026) chez Elipce Solutions, où je conçois des systèmes de vision par ordinateur. À la croisée du logiciel et de l'IA : architectures backend, systèmes distribués et intégration de modèles (vision, LLM, deep learning, optimisation) dans des produits concrets, avec une culture DevOps.",
+    "en": "Software & AI engineer (EPITA 2026) at Elipce Solutions, where I design computer vision systems. Working where software meets AI: backend architectures, distributed systems and putting models (vision, LLMs, deep learning, optimisation) to work in real products, with a DevOps mindset."
   },
   "interests": [
     {
@@ -67,10 +67,10 @@
         "en": "AI & LLMs"
       },
       "detail": {
-        "fr": "Mettre des modèles au travail : matching de candidats avec l'API OpenAI, agents entraînés par neuroévolution (NeuroRacer), prédiction de marchés en LSTM/Transformers.",
-        "en": "Putting models to work: candidate matching with the OpenAI API, agents trained by neuroevolution (NeuroRacer), LSTM/Transformer market prediction."
+        "fr": "Mettre des modèles au travail : inspection de lignes électriques par drone (YOLO, PatchCore, 95 % des défauts détectés), matching de candidats avec l'API OpenAI, réimplémentation de DeepLOB sur carnet d'ordres.",
+        "en": "Putting models to work: drone-based power line inspection (YOLO, PatchCore, 95% of defects caught), candidate matching with the OpenAI API, a DeepLOB reimplementation on order book data."
       },
-      "tags": ["OpenAI API", "PyTorch", "Neuroevolution", "OR-Tools"]
+      "tags": ["PyTorch", "YOLO", "OpenAI API", "OR-Tools"]
     },
     {
       "title": {
@@ -78,10 +78,10 @@
         "en": "Distributed systems"
       },
       "detail": {
-        "fr": "Des architectures qui tiennent la charge : TinyInsta orchestre Cassandra, Redis, Elasticsearch, Neo4j et MinIO sur Kubernetes.",
-        "en": "Architectures that hold the load: TinyInsta orchestrates Cassandra, Redis, Elasticsearch, Neo4j and MinIO on Kubernetes."
+        "fr": "Des architectures qui tiennent la charge : TinyInsta relie 9+ microservices par un bus d'événements Redpanda, sur 6 bases dont Cassandra et Neo4j, déployés sur Kubernetes.",
+        "en": "Architectures that hold the load: TinyInsta wires 9+ microservices through a Redpanda event bus, over 6 databases including Cassandra and Neo4j, deployed on Kubernetes."
       },
-      "tags": ["Kubernetes", "Cassandra", "Redis", "Elasticsearch"]
+      "tags": ["Kubernetes", "Redpanda", "Cassandra", "Neo4j"]
     },
     {
       "title": {
@@ -89,8 +89,8 @@
         "en": "DevOps"
       },
       "detail": {
-        "fr": "Du commit à la prod : pipeline Jenkins complet (tests, versioning Docker, publication npm, déploiements par release tags) et déploiement sur Kubernetes.",
-        "en": "From commit to production: a full Jenkins pipeline (tests, Docker versioning, npm publishing, tag-based deployments) and Kubernetes deployments."
+        "fr": "Du commit à la prod : pipeline Jenkins à coût zéro via un tunnel Cloudflare (lint, tests, images Docker versionnées, déploiements test/prod automatisés) et déploiement sur Kubernetes.",
+        "en": "From commit to production: a zero-cost Jenkins pipeline behind a Cloudflare tunnel (lint, tests, versioned Docker images, automated test/prod deployments) and Kubernetes deployments."
       },
       "tags": ["Jenkins", "Docker", "Kubernetes", "CI/CD"]
     }

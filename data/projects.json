@@ -19,28 +19,15 @@
       "id": "TinyInsta",
       "origin": "Personal",
       "category": "Application",
-      "stack": [
-        "Next.js 16",
-        "Tailwind",
-        "Django",
-        "Docker",
-        "Kubernetes",
-        "Redis",
-        "Cassandra",
-        "Keycloak",
-        "MongoDB",
-        "Neo4j",
-        "Elasticsearch",
-        "MinIO"
-      ],
+      "stack": ["Next.js 16", "Django", "Redpanda", "WebSocket", "Keycloak", "Cassandra", "Neo4j", "MongoDB", "Redis", "Elasticsearch", "MinIO", "Kubernetes"],
       "github": "https://github.com/akc0r/TinyInsta",
       "title": {
         "fr": "TinyInsta",
         "en": "TinyInsta"
       },
       "description": {
-        "fr": "Plateforme de réseaux sociaux minimaliste pour photographies.",
-        "en": "Minimalist social media platform for photography."
+        "fr": "Clone d'Instagram en 9+ microservices Django reliés par un bus d'événements (Redpanda), avec une persistance polyglotte (6 bases, dont Cassandra et Neo4j). Frontend Next.js, temps réel en WebSocket, authentification OIDC (Keycloak), CI/CD et déploiement Kubernetes.",
+        "en": "An Instagram clone built as 9+ Django microservices wired through an event bus (Redpanda), with polyglot persistence (6 databases, including Cassandra and Neo4j). Next.js frontend, real-time over WebSocket, OIDC auth (Keycloak), CI/CD and Kubernetes deployment."
       }
     },
     {
@@ -65,12 +52,12 @@
       "stack": ["Python", "PyTorch", "Pandas"],
       "github": "https://github.com/akc0r/Deep-stonks",
       "title": {
-        "fr": "Prédictions Boursières Match-AI",
-        "en": "Stock Predictions Match-AI"
+        "fr": "DeepStonks — réimplémentation de DeepLOB",
+        "en": "DeepStonks — a DeepLOB reimplementation"
       },
       "description": {
-        "fr": "Modèles de Deep Learning (LSTM/Transformers) pour l'analyse et la prédiction de marchés financiers.",
-        "en": "Deep Learning models (LSTM/Transformers) for financial market analysis and prediction."
+        "fr": "Modèle de deep learning (PyTorch) qui anticipe les mouvements de prix à très court terme à partir du carnet d'ordres : réimplémentation du papier de recherche DeepLOB, entraînée et validée face aux résultats publiés.",
+        "en": "A deep learning model (PyTorch) that anticipates very short-term price moves from the limit order book: a reimplementation of the DeepLOB research paper, trained and checked against the published results."
       }
     },
     {
@@ -191,14 +178,14 @@
       "id": "tinyx",
       "origin": "University",
       "category": "Application",
-      "stack": ["Java", "Redis", "Kubernetes", "Maven", "MongoDB", "Elasticsearch", "Neo4j"],
+      "stack": ["Java", "Quarkus", "Redis", "MongoDB", "Neo4j", "Elasticsearch", "Kubernetes", "Kustomize"],
       "title": {
         "fr": "TinyX",
         "en": "TinyX"
       },
       "description": {
-        "fr": "Architecture distribuée combinant plusieurs types de bases de données pour la scalabilité.",
-        "en": "Distributed architecture combining multiple database types for high scalability."
+        "fr": "Chef de projet d'une équipe de 10 : plateforme de microblogging en microservices (Java, Quarkus) sur Redis, MongoDB, Neo4j et Elasticsearch, déployée sur Kubernetes avec Kustomize.",
+        "en": "Project lead for a team of 10: a microblogging platform built as microservices (Java, Quarkus) over Redis, MongoDB, Neo4j and Elasticsearch, deployed on Kubernetes with Kustomize."
       }
     },
     {
@@ -261,25 +248,25 @@
       "id": "testing-platform",
       "origin": "Professional",
       "category": "Web",
-      "stack": ["React", "TypeScript", "Node.js", "PostgreSQL"],
+      "stack": ["React", "Django", "PostgreSQL", "Docker"],
       "title": {
         "fr": "Plateforme de Tests QA",
         "en": "QA Testing Platform"
       },
       "description": {
-        "fr": "Outil interne de gestion de campagnes de tests et d'automatisation d'assurance qualité.",
-        "en": "Internal tool for managing test campaigns and quality assurance automation."
+        "fr": "Plateforme web collaborative de gestion de tests en temps réel, développée chez Elipce Solutions.",
+        "en": "Collaborative, real-time test management web platform, built at Elipce Solutions."
       }
     },
     {
       "id": "intranet-ingeuro",
       "origin": "Professional",
       "category": "Web",
-      "stack": ["PHP", "Symfony", "Bootstrap"],
+      "stack": ["PHP", "WinDev"],
       "image": "/projects/intranet-ingeuro.png",
       "title": {
-        "fr": "Intranet ING'EURO",
-        "en": "ING'EURO Intranet"
+        "fr": "Intranet Ing'Europ",
+        "en": "Ing'Europ Intranet"
       },
       "description": {
         "fr": "Refonte complète d'une plateforme métier pour améliorer l'expérience utilisateur.",

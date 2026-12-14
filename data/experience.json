@@ -9,83 +9,96 @@
       "company": "Elipce Solutions",
       "period": "Octobre 2026 — Présent",
       "location": "Valence, France",
-      "bullets": [],
-      "stack": ["Python", "PyTorch"]
+      "bullets": [
+        {
+          "fr": "Système d'inspection de lignes électriques par drone, entraîné sur le jeu de données InsPLAD (~50 000 images)",
+          "en": "Drone-based power line inspection system, trained on the InsPLAD dataset (~50,000 images)"
+        },
+        {
+          "fr": "Détection de 17 types de composants sur des images 1920×1080 (YOLO26s) : mAP50 de 0,90, précision de 0,92, rappel de 0,87 (0,97 à 1,00 sur les classes principales)",
+          "en": "Detection of 17 component types on 1920×1080 images (YOLO26s): 0.90 mAP50, 0.92 precision, 0.87 recall (0.97 to 1.00 on the main classes)"
+        },
+        {
+          "fr": "Détection de 5 types de défauts (classification EfficientNet-B0 et détection d'anomalies PatchCore), seuil à 5 % de fausses alertes : 95 % des défauts détectés sur un test indépendant (52/55)",
+          "en": "Detection of 5 defect types (EfficientNet-B0 classification and PatchCore anomaly detection), thresholded at a 5% false-alarm rate: 95% of defects caught on an independent test set (52/55)"
+        },
+        {
+          "fr": "Défauts rares (29 à 74 images originales par classe) : contrôle des fuites train/test, Grad-CAM, validation opérateur et réentraînement contrôlé",
+          "en": "Rare defects (29 to 74 original images per class): train/test leakage checks, Grad-CAM, operator validation and controlled retraining"
+        }
+      ],
+      "stack": ["Python", "PyTorch", "YOLO", "EfficientNet", "PatchCore", "Grad-CAM"]
     },
     {
       "sortDate": "2026-02",
       "title": {
-        "fr": "Développeur Consultant",
-        "en": "Consultant Developer"
+        "fr": "Ingénieur stagiaire",
+        "en": "Engineering intern"
       },
       "company": "AMA European Consulting",
-      "period": "Février 2026 — Aout 2026",
+      "period": "Février 2026 — Août 2026",
       "location": "Bruxelles, Belgique",
       "bullets": [
         {
-          "fr": "Développement et amélioration de l'API Node.js/Express d'une plateforme SaaS de recrutement/CRM (parcours candidat, CRM interne, reporting, paiements) avec un module partagé de types/validations",
-          "en": "Development and improvement of a Node.js/Express API for a SaaS recruitment/CRM platform (candidate journeys, internal CRM, reporting, payments) using a shared types/validation module"
+          "fr": "Optimisation des payloads API (-47 % et -43 % sur deux endpoints critiques) et introduction de DTOs pour le privacy-by-design (conformité RGPD), sur une plateforme SaaS de recrutement/CRM (candidats, CRM interne, reporting, paiements)",
+          "en": "Cut API payloads by 47% and 43% on two critical endpoints and introduced DTOs for privacy-by-design (GDPR compliance), on a SaaS recruitment/CRM platform (candidates, internal CRM, reporting, payments)"
         },
         {
-          "fr": "Mise en place d'un pipeline Jenkins CI/CD complet : gestion des dépendances privées, tests/build, versioning Docker, publication npm et déploiements automatisés par release tags",
-          "en": "Implementation of a comprehensive Jenkins CI/CD pipeline: private dependency management, test/build, Docker versioning, npm publication, and automated deployments via release tags"
+          "fr": "Mise en place d'un pipeline CI/CD Jenkins à coût zéro (tunnel Cloudflare) : lint, tests, build, images Docker versionnées et déploiements test/prod automatisés",
+          "en": "Set up a zero-cost Jenkins CI/CD pipeline (Cloudflare tunnel): lint, tests, build, versioned Docker images and automated test/prod deployments"
         },
         {
-          "fr": "Extension du module de matching IA (OpenAI API) : refonte du prompt engineering et amélioration de la pertinence des suggestions candidats",
-          "en": "Expansion of the AI matching module (OpenAI API): prompt engineering refactoring and enhancement of candidate suggestion relevance"
+          "fr": "Refonte du module de matching IA (OpenAI API) : prompt engineering et introduction d'un seuil de correspondance partielle, améliorant la pertinence des suggestions candidats",
+          "en": "Reworked the AI matching module (OpenAI API): prompt engineering and a partial-match threshold, improving the relevance of candidate suggestions"
+        },
+        {
+          "fr": "Développement full-stack : Angular 17 (TypeScript, RxJS, PrimeNG) et API Node.js / Express",
+          "en": "Full-stack development: Angular 17 (TypeScript, RxJS, PrimeNG) and a Node.js / Express API"
         }
       ],
-      "stack": ["Node.js", "Express", "Jenkins", "Docker", "OpenAI API"]
+      "stack": ["Node.js", "Express", "Angular", "Jenkins", "Docker", "OpenAI API"]
     },
     {
       "sortDate": "2024-09",
       "title": {
-        "fr": "Stagiaire Développeur Full-stack",
-        "en": "Full-stack developer intern"
+        "fr": "Développeur stagiaire",
+        "en": "Developer intern"
       },
       "company": "Elipce Solutions",
       "period": "Septembre 2024 — Janvier 2025",
       "location": "Valence, France",
       "bullets": [
         {
-          "fr": "Cahier des charges, spécifications fonctionnelles et plan de tests",
-          "en": "Gathered requirements, authored functional specs, and designed the test plan"
+          "fr": "Développement d'une plateforme web collaborative de gestion de tests en temps réel (React, Django, PostgreSQL, Docker)",
+          "en": "Built a collaborative, real-time test management web platform (React, Django, PostgreSQL, Docker)"
         },
         {
-          "fr": "Éditeur de documents collaboratifs (React, Node.js, WebSockets) avec synchro temps réel",
-          "en": "Built a collaborative document editor (React, Node.js, WebSockets) with real-time sync"
-        },
-        {
-          "fr": "Déploiement sécurisé avec Docker, pipelines CI et bonnes pratiques de sécurité",
-          "en": "Hardened deployment with Docker images, CI pipelines, and security best practices"
+          "fr": "Développement d'un système de gestion des cartes blacklistées pour le métro de Thessalonique (C#, ASP.NET), avec une architecture interopérable multi-agences",
+          "en": "Built a blacklisted-card management system for the Thessaloniki metro (C#, ASP.NET), with an interoperable multi-agency architecture"
         }
       ],
-      "stack": ["React", "Node.js", "WebSockets", "Docker", "CI"]
+      "stack": ["React", "Django", "PostgreSQL", "Docker", "C#", "ASP.NET"]
     },
     {
-      "sortDate": "2023-03",
+      "sortDate": "2023-04",
       "title": {
-        "fr": "Stagiaire Développeur",
+        "fr": "Développeur stagiaire",
         "en": "Developer intern"
       },
-      "company": "ING'EUROP",
-      "period": "Mars 2023 — Juin 2023",
+      "company": "Ing'Europ",
+      "period": "Avril 2023 — Juin 2023",
       "location": "Valence, France",
       "bullets": [
         {
-          "fr": "Création d'un système de sauvegarde Windev et scripts de monitoring",
-          "en": "Created a Windev backup system and monitoring scripts"
+          "fr": "Sauvegarde automatisée d'un outil interne (WinDev)",
+          "en": "Automated backups for an internal tool (WinDev)"
         },
         {
-          "fr": "Refonte d'un intranet métier en web réactif (PHP, Bootstrap)",
-          "en": "Refactored a business intranet for responsive web (PHP, Bootstrap)"
-        },
-        {
-          "fr": "Support utilisateur et rédaction de documentation technique",
-          "en": "Provided user support and produced technical documentation"
+          "fr": "Refonte en responsive design de l'intranet métier (PHP)",
+          "en": "Responsive redesign of the business intranet (PHP)"
         }
       ],
-      "stack": ["Windev", "PHP", "Bootstrap"]
+      "stack": ["WinDev", "PHP"]
     }
   ]
 }
