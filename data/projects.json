@@ -19,7 +19,20 @@
       "id": "TinyInsta",
       "origin": "Personal",
       "category": "Application",
-      "stack": ["Next.js 16", "Django", "Redpanda", "WebSocket", "Keycloak", "Cassandra", "Neo4j", "MongoDB", "Redis", "Elasticsearch", "MinIO", "Kubernetes"],
+      "stack": [
+        "Next.js 16",
+        "Django",
+        "Redpanda",
+        "WebSocket",
+        "Keycloak",
+        "Cassandra",
+        "Neo4j",
+        "MongoDB",
+        "Redis",
+        "Elasticsearch",
+        "MinIO",
+        "Kubernetes"
+      ],
       "github": "https://github.com/akc0r/TinyInsta",
       "title": {
         "fr": "TinyInsta",
@@ -105,20 +118,6 @@
       }
     },
     {
-      "id": "budget-saas",
-      "origin": "Personal",
-      "category": "Web",
-      "stack": ["Next.js", "Tailwind", "PostgreSQL"],
-      "title": {
-        "fr": "SaaS de Gestion de Budget",
-        "en": "Budget Management SaaS"
-      },
-      "description": {
-        "fr": "Application moderne de suivi financier personnel avec tableaux de bord analytiques.",
-        "en": "Modern personal finance tracking application with analytical dashboards."
-      }
-    },
-    {
       "id": "eink-display",
       "origin": "University",
       "category": "Application",
@@ -164,7 +163,8 @@
       "id": "leach-simulation",
       "origin": "University",
       "category": "AI & Data",
-      "stack": ["Python", "SimPy", "Next.js"],
+      "stack": ["Python", "SimPy"],
+      "github": "https://github.com/pierrelouis-ippoliti/algorep",
       "title": {
         "fr": "Simulation Protocol LEACH",
         "en": "LEACH Protocol Simulation"
@@ -178,7 +178,16 @@
       "id": "tinyx",
       "origin": "University",
       "category": "Application",
-      "stack": ["Java", "Quarkus", "Redis", "MongoDB", "Neo4j", "Elasticsearch", "Kubernetes", "Kustomize"],
+      "stack": [
+        "Java",
+        "Quarkus",
+        "Redis",
+        "MongoDB",
+        "Neo4j",
+        "Elasticsearch",
+        "Kubernetes",
+        "Kustomize"
+      ],
       "title": {
         "fr": "TinyX",
         "en": "TinyX"
@@ -245,20 +254,6 @@
       }
     },
     {
-      "id": "testing-platform",
-      "origin": "Professional",
-      "category": "Web",
-      "stack": ["React", "Django", "PostgreSQL", "Docker"],
-      "title": {
-        "fr": "Plateforme de Tests QA",
-        "en": "QA Testing Platform"
-      },
-      "description": {
-        "fr": "Plateforme web collaborative de gestion de tests en temps réel, développée chez Elipce Solutions.",
-        "en": "Collaborative, real-time test management web platform, built at Elipce Solutions."
-      }
-    },
-    {
       "id": "intranet-ingeuro",
       "origin": "Professional",
       "category": "Web",
@@ -277,7 +272,7 @@
       "id": "gghb-performance",
       "origin": "Professional",
       "category": "Web",
-      "stack": ["Laravel", "MySQL", "Redis"],
+      "stack": ["Symfony", "MariaDB"],
       "image": "/projects/gghb-performance.png",
       "title": {
         "fr": "GGHB Performance",
@@ -292,7 +287,7 @@
       "id": "ms-motors",
       "origin": "Professional",
       "category": "Web",
-      "stack": ["Windev", "SQL Server", "Docker"],
+      "stack": ["Java", "PHP", "PostgreSQL"],
       "image": "/projects/ms-motors.png",
       "title": {
         "fr": "Système de Gestion MS Motors",
